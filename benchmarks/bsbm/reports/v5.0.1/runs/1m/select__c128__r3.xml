@@ -1,0 +1,134 @@
+<?xml version="1.0"?><bsbm>
+  <querymix>
+     <scalefactor>2785</scalefactor>
+     <warmups>1000</warmups>
+     <nrthreads>128</nrthreads>
+     <seed>808080</seed>
+     <querymixruns>245500</querymixruns>
+     <minquerymixruntime>0.0193</minquerymixruntime>
+     <maxquerymixruntime>0.4533</maxquerymixruntime>
+     <totalruntime>17957.386</totalruntime>
+     <actualtotalruntime>154.063</actualtotalruntime>
+     <qmph>5736607.16</qmph>
+     <cqet>0.07315</cqet>
+     <cqetg>0.07177</cqetg>
+  </querymix>
+  <queries>
+    <query nr="1">
+      <executecount>245500</executecount>
+      <aqet>0.003375</aqet>
+      <aqetg>0.002903</aqetg>
+      <qps>34533.97</qps>
+      <minqet>0.00031405</minqet>
+      <maxqet>0.03807825</maxqet>
+      <avgresults>0.96</avgresults>
+      <minresults>0</minresults>
+      <maxresults>10</maxresults>
+      <timeoutcount>0</timeoutcount>
+    </query>
+    <query nr="2">
+      <executecount>1473000</executecount>
+      <aqet>0.004011</aqet>
+      <aqetg>0.003532</aqetg>
+      <qps>29059.13</qps>
+      <minqet>0.00038124</minqet>
+      <maxqet>0.25220719</maxqet>
+      <avgresults>13.14</avgresults>
+      <minresults>0</minresults>
+      <maxresults>38</maxresults>
+      <timeoutcount>0</timeoutcount>
+    </query>
+    <query nr="3">
+      <executecount>245500</executecount>
+      <aqet>0.003455</aqet>
+      <aqetg>0.003001</aqetg>
+      <qps>33732.26</qps>
+      <minqet>0.00039838</minqet>
+      <maxqet>0.20699547</maxqet>
+      <avgresults>0.55</avgresults>
+      <minresults>0</minresults>
+      <maxresults>9</maxresults>
+      <timeoutcount>0</timeoutcount>
+    </query>
+    <query nr="4">
+      <executecount>245500</executecount>
+      <aqet>0.003545</aqet>
+      <aqetg>0.003111</aqetg>
+      <qps>32881.36</qps>
+      <minqet>0.00043702</minqet>
+      <maxqet>0.04800751</maxqet>
+      <avgresults>0.05</avgresults>
+      <minresults>0</minresults>
+      <maxresults>10</maxresults>
+      <timeoutcount>0</timeoutcount>
+    </query>
+    <query nr="5">
+      <executecount>491000</executecount>
+      <aqet>0.003691</aqet>
+      <aqetg>0.003260</aqetg>
+      <qps>31578.10</qps>
+      <minqet>0.00036517</minqet>
+      <maxqet>0.06661839</maxqet>
+      <avgresults>2.54</avgresults>
+      <minresults>0</minresults>
+      <maxresults>5</maxresults>
+      <timeoutcount>0</timeoutcount>
+    </query>
+    <query nr="6">
+      <executecount>0</executecount>
+      <aqet>0.0</aqet>
+    </query>
+    <query nr="7">
+      <executecount>982000</executecount>
+      <aqet>0.003556</aqet>
+      <aqetg>0.003117</aqetg>
+      <qps>32776.46</qps>
+      <minqet>0.00035051</minqet>
+      <maxqet>0.07302717</maxqet>
+      <avgresults>7.24</avgresults>
+      <minresults>0</minresults>
+      <maxresults>34</maxresults>
+      <timeoutcount>0</timeoutcount>
+    </query>
+    <query nr="8">
+      <executecount>491000</executecount>
+      <aqet>0.003497</aqet>
+      <aqetg>0.003043</aqetg>
+      <qps>33334.27</qps>
+      <minqet>0.00036866</minqet>
+      <maxqet>0.06799817</maxqet>
+      <avgresults>3.54</avgresults>
+      <minresults>0</minresults>
+      <maxresults>20</maxresults>
+      <timeoutcount>0</timeoutcount>
+    </query>
+    <query nr="9">
+      <executecount>0</executecount>
+      <aqet>0.0</aqet>
+    </query>
+    <query nr="10">
+      <executecount>491000</executecount>
+      <aqet>0.003407</aqet>
+      <aqetg>0.002940</aqetg>
+      <qps>34216.51</qps>
+      <minqet>0.00033583</minqet>
+      <maxqet>0.07091550</maxqet>
+      <avgresults>1.48</avgresults>
+      <minresults>0</minresults>
+      <maxresults>9</maxresults>
+      <timeoutcount>0</timeoutcount>
+    </query>
+    <query nr="11">
+      <executecount>245500</executecount>
+      <aqet>0.003291</aqet>
+      <aqetg>0.002797</aqetg>
+      <qps>35416.97</qps>
+      <minqet>0.00026070</minqet>
+      <maxqet>0.04268173</maxqet>
+      <avgresults>7.23</avgresults>
+      <minresults>0</minresults>
+      <maxresults>10</maxresults>
+      <timeoutcount>0</timeoutcount>
+    </query>
+  </queries>
+</bsbm>
