@@ -5,7 +5,8 @@ charts) so they render as a plain <img> on GitHub.
 
   python3 collect_comparison.py      # refresh comparison.tsv from the run archives
   python3 make_comparison_charts.py
-  # -> ../../../../assets/bsbm-select-scaling.svg, bsbm-explore-virtuoso-scaling.svg,
+  # -> ../../../../assets/bsbm-select-scaling.svg, bsbm-explore-virtuoso-scaling.svg (adds a Fluree-only 1B panel
+  #    from summary.tsv),
   #    bsbm-bi-1m-scaling.svg, bsbm-update-1m-scaling.svg
 
 Markers: filled = accepted cell (median of three repeats that passed every check);
@@ -31,7 +32,7 @@ FONT = "font-family='-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'"
 ENGINES = {"fluree": ("Fluree v5.0.1", FLUREE), "qlever": ("QLever 0.6.0", QLEVER),
            "virtuoso": ("Virtuoso 7.2.17", VIRTUOSO)}
 SCALES = {"1m": ("1M", "724 k triples"), "100m": ("100M", "100 M triples"),
-          "200m": ("200M", "200 M triples")}
+          "200m": ("200M", "200 M triples"), "1b": ("1B", "998.5 M triples · r7a.4xlarge")}
 HOSTS = "m7a.4xlarge database · separate m7a.2xlarge driver · median of 3 repeats"
 
 
@@ -41,6 +42,14 @@ def load():
         for r in csv.DictReader(f, delimiter="\t"):
             q = float(r["qmph_median"]) if r["qmph_median"] else None
             cells[(r["engine"], r["workload"], r["scale"], int(r["clients"]))] = (q, r["status"])
+    # 1B ran Fluree Explore only (no other engine), so it is not in comparison.tsv: take it from summary.tsv
+    with open(os.path.join(HERE, "summary.tsv")) as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            if r["scale"] != "1b":
+                continue
+            med = float(r["qmph_median"])
+            ok = int(r["timeouts"]) == 0 and (float(r["qmph_max"]) - float(r["qmph_min"])) / med <= 0.05
+            cells[("fluree", r["workload"], "1b", int(r["clients"]))] = (med, "accepted" if ok else "flagged")
     return cells
 
 
@@ -240,23 +249,23 @@ def write(name, s):
     print("wrote", os.path.relpath(path))
 
 
-def three_scales(cells, workload, engines, fname, title, subtitle, note_lines):
+def three_scales(cells, workload, engines, fname, title, subtitle, note_lines, scales=("1m", "100m", "200m")):
     clients_by_scale = {}
     axis_by_scale = {}
-    for sc in SCALES:
+    for sc in scales:
         cs = sorted({c for (e, w, scl, c) in cells if w == workload and scl == sc and e in engines})
         clients_by_scale[sc] = cs
         axis_by_scale[sc] = linear_axis([cells[(e, workload, sc, c)][0] for e in engines for c in cs
                                          if (e, workload, sc, c) in cells
                                          and cells[(e, workload, sc, c)][0] is not None])
     W, H = 1120, 520
-    slot = (W - 40) / 3
+    slot = (W - 40) / len(scales)
     py, ph = 146, 270
     s = [f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{H}' viewBox='0 0 {W} {H}' {FONT}>",
          f"<rect width='{W}' height='{H}' fill='white'/>"]
     header(s, W, title, subtitle, "QMpH (query mixes per hour) · each panel has its own scale", engines, 66,
-           marker_kinds(cells, workload, SCALES, engines))
-    for k, sc in enumerate(SCALES):
+           marker_kinds(cells, workload, scales, engines))
+    for k, sc in enumerate(scales):
         px = 20 + k * slot + 46
         label, sub = SCALES[sc]
         panel(s, cells, workload, sc, engines, clients_by_scale[sc], axis_by_scale[sc], px, py,
@@ -296,7 +305,10 @@ def main():
         f"25-query Explore mix (11 templates) · {HOSTS}",
         ["QLever not shown: the full mix requires RDF/XML DESCRIBE/CONSTRUCT responses, which QLever 0.6.0 does not "
          "return to the driver.",
-         "Fluree's 1M 128-client cell was run because its c64 beat c32 by more than 5%."])
+         "Fluree's 1M 128-client cell was run because its c64 beat c32 by more than 5%.",
+         "1B: Fluree only (Virtuoso was not run at 1B), on an r7a.4xlarge (same 16 vCPU, 128 GiB) because the 104 GB "
+         "ledger exceeds 64 GiB."],
+        scales=("1m", "100m", "1b"))
     one_scale(
         cells, "bi", "1m", ["fluree", "qlever"], "linear", "bsbm-bi-1m-scaling.svg",
         "BSBM Business Intelligence, 1M · throughput vs concurrent clients",

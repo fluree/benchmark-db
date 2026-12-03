@@ -4,8 +4,10 @@
 Business Intelligence and Explore-and-Update at 1M, 100M and 200M triples — with zero
 timeouts and zero driver errors.** At 100M triples, single-client Explore ran at
 **67,047 QMpH** and peaked at **1,077,360 QMpH (7,482 queries/s)** with 64 clients, on one
-AWS `m7a.4xlarge` (16 vCPU / 64 GiB) with fsync enabled. Measured December 3, 2026;
-every figure is the median of three repeats.
+AWS `m7a.4xlarge` (16 vCPU / 64 GiB) with fsync enabled. Explore also ran at **1B
+triples**: every cell completed with zero timeouts, peaking at **149,576 QMpH
+(1,039 queries/s)** with 32 clients on one `r7a.4xlarge` (the same 16 vCPU, with
+128 GiB). Measured December 3, 2026; every figure is the median of three repeats.
 
 [Summary grid](reports/v5.0.1/summary.tsv) ·
 [Per-query latencies](reports/v5.0.1/per_query.tsv) ·
@@ -36,7 +38,7 @@ Virtuoso were measured in September 2026 and were not re-run.
 
 ![BSBM Explore SELECT subset throughput vs clients at 1M, 100M and 200M triples for Fluree v5.0.1, QLever 0.6.0 and Virtuoso 7.2.17; higher is faster](../../assets/bsbm-select-scaling.svg)
 
-![BSBM full Explore mix throughput vs clients at 1M, 100M and 200M triples for Fluree v5.0.1 and Virtuoso 7.2.17; higher is faster](../../assets/bsbm-explore-virtuoso-scaling.svg)
+![BSBM full Explore mix throughput vs clients at 1M, 100M and 1B triples for Fluree v5.0.1 and Virtuoso 7.2.17 (Fluree only at 1B); higher is faster](../../assets/bsbm-explore-virtuoso-scaling.svg)
 
 ![BSBM Business Intelligence throughput vs clients at 1M triples for Fluree v5.0.1 and QLever 0.6.0; higher is faster](../../assets/bsbm-bi-1m-scaling.svg)
 
@@ -116,19 +118,25 @@ Coverage and caveats:
 
 The 25-query Explore mix (11 active templates) of product lookups, reviews and offers.
 
-| clients | 1M | 100M | 200M |
-|--:|--:|--:|--:|
-| 1 | 227,481 | 67,047 | 43,053 |
-| 4 | 897,272 | 268,605 | 173,942 |
-| 8 | 1,665,573 | 479,331 | 325,547 |
-| 16 | 2,680,025 | 829,077 | 553,530 |
-| 32 | 4,694,992 | 1,074,532 | **704,602** |
-| 64 | **5,163,052** | **1,077,360** | 682,011 |
-| 128 | 5,048,404 | — | — |
+| clients | 1M | 100M | 200M | 1B † |
+|--:|--:|--:|--:|--:|
+| 1 | 227,481 | 67,047 | 43,053 | 10,396 |
+| 4 | 897,272 | 268,605 | 173,942 | 40,098 |
+| 8 | 1,665,573 | 479,331 | 325,547 | 77,373 |
+| 16 | 2,680,025 | 829,077 | 553,530 | 139,851 |
+| 32 | 4,694,992 | 1,074,532 | **704,602** | **149,576** |
+| 64 | **5,163,052** | **1,077,360** | 682,011 | 147,587 |
+| 128 | 5,048,404 | — | — | — |
 
-At 100M and 200M, throughput plateaus at 32 clients: c64 is within 3.2% of c32. At 1M,
+At 100M, 200M and 1B, throughput plateaus at 32 clients: c64 is within 3.2% of c32. At 1M,
 c64 was 10.0% above c32, so the sweep was extended to the protocol's 128-client point;
-c128 came in 2.2% below c64, so the 1M peak is at 64 clients. Peak queries/s: 35,855 (1M), 7,482 (100M), 4,893 (200M).
+c128 came in 2.2% below c64, so the 1M peak is at 64 clients. Peak queries/s: 35,855 (1M), 7,482 (100M), 4,893 (200M), 1,039 (1B).
+
+† 1B ran on an `r7a.4xlarge` (the same 16 vCPU AMD EPYC as `m7a.4xlarge`, with 128 GiB
+instead of 64), because its 104 GB ledger is larger than 64 GiB. Only Explore was run at 1B.
+With 5× the data of 200M, single-client throughput is 4.1× lower and the peak 4.7× lower.
+Most of the added work is in Q5 and Q3, whose single-client times grew 6.0× and 4.9× from
+200M; the lookup queries (Q2, Q7–Q12) grew 1.2–1.5×.
 
 ### Explore SELECT subset — QMpH
 
@@ -195,16 +203,17 @@ At 100M and 200M, Update ran **three full runs at one client** — 400 measured 
 Mixed ops/s. These runs vary more than the read cells (coefficient of variation
 4.0% at both 100M and 200M); at both scales the first run was the slowest.
 
-### 100M single-client per-query latency
+### Single-client per-query latency
 
 Median of the three repeats' average query execution times (ms). All scales,
 workloads and client counts are in [`per_query.tsv`](reports/v5.0.1/per_query.tsv).
 
 | Explore query | Q1 | Q2 | Q3 | Q4 | Q5 | Q7 | Q8 | Q9 | Q10 | Q11 | Q12 |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| ms | 4.53 | 1.17 | 5.57 | 3.51 | 11.45 | 1.06 | 0.70 | 0.35 | 0.60 | 0.39 | 0.47 |
+| 100M | 4.53 | 1.17 | 5.57 | 3.51 | 11.45 | 1.06 | 0.70 | 0.35 | 0.60 | 0.39 | 0.47 |
+| 1B | 10.93 | 1.76 | 46.29 | 17.90 | 120.93 | 1.83 | 1.16 | 0.85 | 1.12 | 1.25 | 1.12 |
 
-| BI query | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 |
+| BI query (100M) | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | ms | 2,318 | 55 | 2,263 | 2,970 | 1,967 | 81 | 2,099 | 13,122 |
 
@@ -245,14 +254,18 @@ Protocol details are in [`capacity/README.md`](capacity/README.md). In summary:
   6,000 IOPS / 500 MiB/s (500 GB at 1M and 200M, 700 GB at 100M), Ubuntu 24.04. The driver runs on a **separate**
   `m7a.2xlarge` in the same availability zone, one database/generator pair per scale.
   Only one measured workload runs per pair at a time, and each read cell starts a fresh
-  server process followed by a triple-count check.
+  server process followed by a triple-count check. At 1B the database host was an
+  `r7a.4xlarge` (16 vCPU AMD EPYC, 128 GiB), gp3 at 6,000 IOPS / 500 MiB/s (1,020 GB),
+  with the same driver host type.
 - **Driver.** bsbmtools v0.2 with a transport-only HTTP keep-alive patch
   (`capacity/prepare-driver.py`; query semantics unchanged), JDK 21, 24 GiB heap,
   seed 808080, 300-second query timeout.
 - **Explore and SELECT subset.** A single-client qualification cell (1,000 warmup /
   100 measured mixes), then per client count 1,000 warmup mixes and a fixed mix count
   calibrated to about 180 seconds (minimum 120 s), three repeats at 1/4/8/16/32/64
-  clients, plus 128 clients at 1M. Cells ran 154–188 seconds.
+  clients, plus 128 clients at 1M. Cells ran 154–188 seconds, except the 1B
+  single-client cell, which ran 346–349 seconds because of the 1,000-mix minimum.
+  At 1B only Explore was run.
 - **BI.** Two warmup mixes, then a fixed count of at least 2 × clients mixes, three
   repeats at 1/4/8/16/32 clients. Cells ran 140–349 seconds.
 - **Mix counts.** The fixed per-cell mix counts are in the `measured_mixes` column of
@@ -290,6 +303,10 @@ Generated deterministically by bsbmtools v0.2 with forward chaining (`-fc`), N-T
 | 1M | 2,785 | 724,101 | `0eca9f19829be6390700196c5de4fe6e3d0610e1cd09d7f780de6526a95a48c8` |
 | 100M | 284,826 | 100,000,748 | `9f72d493f1a8040558afdeb5b719dae9037625bb4911b36387a44746097707ba` |
 | 200M | 570,000 | 200,031,975 | `6ded674926fe39153d557f2a059526723901edcea7232a8924bd7b49881936f8` |
+| 1B | 2,850,000 | 998,502,811 | `0964bb8fcb4c1a164b11e641a2449e3cde688a7cd7d4c505ca1d59bfc755abe2` |
+
+At 1B the generator's Java heap was raised from 256 MiB to 16 GiB (`-Xmx16G` in the
+toolkit's `generate` script); the heap does not change the generated data.
 
 ### Other engines
 
@@ -307,7 +324,8 @@ On the database host, from the repository root:
 ```bash
 bash benchmarks/bsbm/setup-bsbmtools.sh
 # 1M: bash benchmarks/bsbm/datasets/bsbm-1m/fetch-data.sh (writes datasets/bsbm-1m/td/).
-# 100M shown; use -pc 570000 for 200M.
+# 100M shown; use -pc 570000 for 200M, or -pc 2850000 for 1B after raising the
+# generator heap: sed -i 's/-Xmx256M/-Xmx16G/' benchmarks/bsbm/bsbmtools-0.2/generate
 TD="$PWD/benchmarks/bsbm/datasets/bsbm-100m/td" && mkdir -p "$TD"
 (cd benchmarks/bsbm/bsbmtools-0.2 && ./generate -fc -pc 284826 -s nt -dir "$TD" -fn "$TD/dataset")
 python3 benchmarks/bsbm/engines/check-dataset.py 100m "$TD/dataset.nt" --output dataset-100m.json

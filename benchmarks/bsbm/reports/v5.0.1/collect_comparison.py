@@ -62,6 +62,8 @@ def fluree_rows():
     rows = []
     with open(os.path.join(HERE, "summary.tsv")) as f:
         for r in csv.DictReader(f, delimiter="\t"):
+            if r["scale"] not in SCALE_ORDER:  # 1B: Fluree Explore only, no other engine measured
+                continue
             timeouts = int(r["timeouts"])
             median = float(r["qmph_median"])
             spread = (float(r["qmph_max"]) - float(r["qmph_min"])) / median * 100
@@ -74,7 +76,7 @@ def fluree_rows():
                             median, "flagged" if reasons else "accepted", "; ".join(reasons),
                             "benchmarks/bsbm/reports/v5.0.1/summary.tsv"))
     if sum(r["workload"] == "explore-select" for r in rows) != 19:
-        raise SystemExit("expected 18 Fluree SELECT-subset cells in summary.tsv")
+        raise SystemExit("expected 19 Fluree SELECT-subset cells in summary.tsv")
     return rows
 
 

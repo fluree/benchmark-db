@@ -89,11 +89,11 @@ BSBM measures **throughput** on an e-commerce workload: each client repeatedly r
 of query templates re-instantiated with random parameters, and the driver reports query
 mixes per hour (QMpH). All three engines ran the same pinned driver, datasets, seed and
 query mixes on an AWS `m7a.4xlarge` database with a separate `m7a.2xlarge` driver; every
-cell is the median of three repeats.
+cell is the median of three repeats. The full-Explore chart also shows Fluree alone at
+**1B triples**, peaking at **149,576 QMpH** with 32 clients on an `r7a.4xlarge` (the same
+16 vCPU with 128 GiB, because the 104 GB ledger is larger than 64 GiB).
 
-![BSBM Explore SELECT subset throughput vs clients at 1M, 100M and 200M triples for Fluree v5.0.1, QLever 0.6.0 and Virtuoso 7.2.17; higher is faster](assets/bsbm-select-scaling.svg)
-
-![BSBM full Explore mix throughput vs clients at 1M, 100M and 200M triples for Fluree v5.0.1 and Virtuoso 7.2.17; higher is faster](assets/bsbm-explore-virtuoso-scaling.svg)
+![BSBM full Explore mix throughput vs clients at 1M, 100M and 1B triples for Fluree v5.0.1 and Virtuoso 7.2.17 (Fluree only at 1B); higher is faster](assets/bsbm-explore-virtuoso-scaling.svg)
 
 ![BSBM Business Intelligence throughput vs clients at 1M triples for Fluree v5.0.1 and QLever 0.6.0; higher is faster](assets/bsbm-bi-1m-scaling.svg)
 

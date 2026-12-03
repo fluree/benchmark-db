@@ -116,18 +116,18 @@
 <text x='706.0' y='177.6' font-size='10' fill='#64748b'>@64</text>
 <text x='666.0' y='381.9' font-size='12' font-weight='400' fill='#6366f1'>169k</text>
 <text x='698.8' y='381.9' font-size='10' fill='#64748b'>@32</text>
-<text x='786.0' y='132' font-size='14' font-weight='700' fill='#1e293b'>200M</text>
-<text x='830.0' y='132' font-size='11' fill='#64748b'>200 M triples</text>
+<text x='786.0' y='132' font-size='14' font-weight='700' fill='#1e293b'>1B</text>
+<text x='812.0' y='132' font-size='11' fill='#64748b'>998.5 M triples · r7a.4xlarge</text>
 <line x1='786.0' y1='416.0' x2='1016.0' y2='416.0' stroke='#e2e8f0'/>
 <text x='779.0' y='420.0' font-size='10.5' fill='#64748b' text-anchor='end'>0</text>
 <line x1='786.0' y1='348.5' x2='1016.0' y2='348.5' stroke='#e2e8f0'/>
-<text x='779.0' y='352.5' font-size='10.5' fill='#64748b' text-anchor='end'>200k</text>
+<text x='779.0' y='352.5' font-size='10.5' fill='#64748b' text-anchor='end'>50k</text>
 <line x1='786.0' y1='281.0' x2='1016.0' y2='281.0' stroke='#e2e8f0'/>
-<text x='779.0' y='285.0' font-size='10.5' fill='#64748b' text-anchor='end'>400k</text>
+<text x='779.0' y='285.0' font-size='10.5' fill='#64748b' text-anchor='end'>100k</text>
 <line x1='786.0' y1='213.5' x2='1016.0' y2='213.5' stroke='#e2e8f0'/>
-<text x='779.0' y='217.5' font-size='10.5' fill='#64748b' text-anchor='end'>600k</text>
+<text x='779.0' y='217.5' font-size='10.5' fill='#64748b' text-anchor='end'>150k</text>
 <line x1='786.0' y1='146.0' x2='1016.0' y2='146.0' stroke='#e2e8f0'/>
-<text x='779.0' y='150.0' font-size='10.5' fill='#64748b' text-anchor='end'>800k</text>
+<text x='779.0' y='150.0' font-size='10.5' fill='#64748b' text-anchor='end'>200k</text>
 <line x1='786.0' y1='416' x2='1016.0' y2='416' stroke='#64748b' stroke-opacity='0.5'/>
 <text x='786.0' y='433' font-size='10.5' fill='#64748b' text-anchor='middle'>1</text>
 <text x='832.0' y='433' font-size='10.5' fill='#64748b' text-anchor='middle'>4</text>
@@ -136,32 +136,20 @@
 <text x='970.0' y='433' font-size='10.5' fill='#64748b' text-anchor='middle'>32</text>
 <text x='1016.0' y='433' font-size='10.5' fill='#64748b' text-anchor='middle'>64</text>
 <text x='901.0' y='451' font-size='11' fill='#1e293b' text-anchor='middle'>concurrent clients</text>
-<line x1='786.0' y1='410.1' x2='832.0' y2='408.1' stroke='#6366f1' stroke-width='2' stroke-dasharray='5 4'/>
-<line x1='832.0' y1='408.1' x2='878.0' y2='404.3' stroke='#6366f1' stroke-width='2' stroke-dasharray='5 4'/>
-<line x1='878.0' y1='404.3' x2='924.0' y2='398.0' stroke='#6366f1' stroke-width='2' stroke-dasharray='5 4'/>
-<line x1='924.0' y1='398.0' x2='970.0' y2='397.7' stroke='#6366f1' stroke-width='2' stroke-dasharray='5 4'/>
-<line x1='970.0' y1='397.7' x2='1016.0' y2='397.5' stroke='#6366f1' stroke-width='2' stroke-dasharray='5 4'/>
-<circle cx='786.0' cy='410.1' r='3.6' fill='#6366f1'/>
-<circle cx='832.0' cy='408.1' r='3.8' fill='white' stroke='#6366f1' stroke-width='1.8'/>
-<circle cx='878.0' cy='404.3' r='3.6' fill='#6366f1'/>
-<circle cx='924.0' cy='398.0' r='3.8' fill='white' stroke='#6366f1' stroke-width='1.8'/>
-<circle cx='970.0' cy='397.7' r='3.8' fill='white' stroke='#6366f1' stroke-width='1.8'/>
-<circle cx='1016.0' cy='397.5' r='3.8' fill='white' stroke='#6366f1' stroke-width='1.8'/>
-<line x1='786.0' y1='401.5' x2='832.0' y2='357.3' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='832.0' y1='357.3' x2='878.0' y2='306.1' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='878.0' y1='306.1' x2='924.0' y2='229.2' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='924.0' y1='229.2' x2='970.0' y2='178.2' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='970.0' y1='178.2' x2='1016.0' y2='185.8' stroke='#0d9488' stroke-width='3.2'/>
-<circle cx='786.0' cy='401.5' r='3.6' fill='#0d9488'/>
-<circle cx='832.0' cy='357.3' r='3.6' fill='#0d9488'/>
-<circle cx='878.0' cy='306.1' r='3.6' fill='#0d9488'/>
-<circle cx='924.0' cy='229.2' r='3.6' fill='#0d9488'/>
-<circle cx='970.0' cy='178.2' r='3.6' fill='#0d9488'/>
-<circle cx='1016.0' cy='185.8' r='3.6' fill='#0d9488'/>
-<text x='1026.0' y='189.8' font-size='12' font-weight='700' fill='#0d9488'>682k</text>
-<text x='1058.8' y='189.8' font-size='10' fill='#64748b'>@64</text>
-<text x='1026.0' y='401.5' font-size='12' font-weight='400' fill='#6366f1'>55k</text>
-<text x='1051.6' y='401.5' font-size='10' fill='#64748b'>@64</text>
-<text x='66' y='506' font-size='11' fill='#64748b'>Fluree's 1M 128-client cell was run because its c64 beat c32 by more than 5%.</text>
-<text x='66' y='491' font-size='11' fill='#64748b'>QLever not shown: the full mix requires RDF/XML DESCRIBE/CONSTRUCT responses, which QLever 0.6.0 does not return to the driver.</text>
+<line x1='786.0' y1='402.0' x2='832.0' y2='361.9' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='832.0' y1='361.9' x2='878.0' y2='311.5' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='878.0' y1='311.5' x2='924.0' y2='227.2' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='924.0' y1='227.2' x2='970.0' y2='214.1' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='970.0' y1='214.1' x2='1016.0' y2='216.8' stroke='#0d9488' stroke-width='3.2'/>
+<circle cx='786.0' cy='402.0' r='3.6' fill='#0d9488'/>
+<circle cx='832.0' cy='361.9' r='3.6' fill='#0d9488'/>
+<circle cx='878.0' cy='311.5' r='3.6' fill='#0d9488'/>
+<circle cx='924.0' cy='227.2' r='3.6' fill='#0d9488'/>
+<circle cx='970.0' cy='214.1' r='3.6' fill='#0d9488'/>
+<circle cx='1016.0' cy='216.8' r='3.6' fill='#0d9488'/>
+<text x='1026.0' y='220.8' font-size='12' font-weight='700' fill='#0d9488'>148k</text>
+<text x='1058.8' y='220.8' font-size='10' fill='#64748b'>@64</text>
+<text x='66' y='506' font-size='11' fill='#64748b'>1B: Fluree only (Virtuoso was not run at 1B), on an r7a.4xlarge (same 16 vCPU, 128 GiB) because the 104 GB ledger exceeds 64 GiB.</text>
+<text x='66' y='491' font-size='11' fill='#64748b'>Fluree's 1M 128-client cell was run because its c64 beat c32 by more than 5%.</text>
+<text x='66' y='476' font-size='11' fill='#64748b'>QLever not shown: the full mix requires RDF/XML DESCRIBE/CONSTRUCT responses, which QLever 0.6.0 does not return to the driver.</text>
 </svg>
