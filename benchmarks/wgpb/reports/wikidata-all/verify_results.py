@@ -66,7 +66,9 @@ def main():
         for published, archived in [("engines/fluree.tsv", "results/full.tsv"),
                                      ("engines/fluree_summary.tsv", "results/full_summary.tsv"),
                                      ("evidence/build.json", "candidate-build.json"),
-                                     ("evidence/ti3-validation.json", "results/ti3-validation/summary.json")]:
+                                     ("evidence/ti3-validation.json", "results/ti3-validation/summary.json"),
+                                     ("evidence/solution-validation.json",
+                                      "results/solution-validation/summary.json")]:
             check((report / published).read_bytes() == read(archived),
                   f"Published copy differs from archive: {published}")
         query_hashes = read("results/query-hashes.sha256").decode().splitlines()
@@ -79,9 +81,26 @@ def main():
             check(hashlib.sha256((report.parents[1] / name).read_bytes()).hexdigest() == digest,
                   f"Published query differs: {name}")
         check(query_ids == set(grouped) == {r["query_id"] for r in summary}, "Query IDs differ")
+        bodies = defaultdict(set)
         for row in samples:
             body = read(f"results/full-outputs/{row['query_id']}-run{row['run']}.tsv")
             check(len(body) == int(row["result_size"]), "Response byte count mismatch")
+            bodies[row["query_id"]].add(body)
+        check(all(len(b) == 1 for b in bodies.values()), "Measured responses of a query differ")
+
+        # Every validated solution set must be exactly the timed TSV response of that query.
+        solutions = json.loads((evidence / "solution-validation.json").read_text())
+        for query_id, result in solutions.items():
+            check(result["valid"] and all(c["missing"] == 0 for c in result["checks"]),
+                  f"Solution validation failed: {query_id}")
+            response = json.loads(read(f"results/solution-validation/{query_id}.json"))
+            header, *lines = read(f"results/full-outputs/{query_id}-run1.tsv").decode().splitlines()
+            names = header.split("\t")
+            check(names == response["head"]["vars"], f"Validated variables differ: {query_id}")
+            rows = ["\t".join(b[n]["value"] if n in b else "" for n in names)
+                    for b in response["results"]["bindings"]]
+            check(len(rows) == result["rows"] and sorted(rows) == sorted(lines),
+                  f"Validated solutions differ from the timed response: {query_id}")
 
         # Recompute the triple checks from the saved JSON, independently of its verdict.
         response = read("results/target-json/TI3-40-run0.json")
@@ -104,8 +123,9 @@ def main():
           == meta["dataset"]["input_records"], "Input reconciliation mismatch")
     build = json.loads((evidence / "build.json").read_text())
     check(build["version"] == meta["engine"]["version"], "Build version mismatch")
-    print("Verified 850 queries, 2,550 samples and response sizes, summaries, query hashes,")
-    print("archive checksum, build version, import reconciliation and all 3,000 TI3-40 source triples.")
+    print("Verified 850 queries, 2,550 samples and response sizes, identical repeated responses,")
+    print("summaries, query hashes, archive checksum, build version, import reconciliation,")
+    print(f"all 3,000 TI3-40 source triples and {len(solutions)} triple-validated solution sets.")
     print(json.dumps(aggregates, indent=2))
 
 

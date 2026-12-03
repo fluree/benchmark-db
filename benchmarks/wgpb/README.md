@@ -1,8 +1,8 @@
 # Wikidata Graph Pattern Benchmark (WGPB)
 
-**Fluree v4.2.7 completed 850/850 queries with a 14.364 ms geometric mean** on
-November 14, 2026, against 21.127 billion distinct Wikidata triples on one AWS
-`r7a.8xlarge` (32 vCPU / 256 GiB). The median was 10.212 ms; 99.3% of queries
+**Fluree v5.0.1 completed 850/850 queries with a 13.935 ms geometric mean** on
+December 3, 2026, against 21.127 billion distinct Wikidata triples on one AWS
+`r7a.8xlarge` (32 vCPU / 256 GiB). The median was 9.907 ms; 99.3% of queries
 completed in under one second. No errors or timeouts occurred.
 
 [Full report](reports/wikidata-all/REPORT.md) ·
@@ -27,8 +27,9 @@ Algorithm for SPARQL* (ISWC 2019), [WGPB on Zenodo](https://zenodo.org/record/40
 
 ## Running
 
-Use the Fluree v4.2.7 release identified in the [report](reports/wikidata-all/REPORT.md#3-hardware-build-and-timing-protocol)
-and an imported `wikidata` ledger. From the ledger directory, start the server:
+Use the official [Fluree v5.0.1 release](https://github.com/fluree/db/releases/tag/v5.0.1)
+(`fluree-db-cli-x86_64-unknown-linux-gnu.tar.xz`; checksums in the
+[build record](reports/wikidata-all/evidence/build.json)) and an imported `wikidata` ledger. From the ledger directory, start the server:
 
 ```bash
 FLUREE_CACHE_MAX_MB=88311 fluree server run \
@@ -64,7 +65,8 @@ hashes identify the exact inputs used for the measurement.
 Inspect every query's status in `fluree_summary.tsv`: harness completion does not
 mean every query succeeded. `result_size` records response bytes, not row counts.
 The [publication verifier](reports/wikidata-all/verify_results.py) checks the saved
-samples, summary, query hashes, archive integrity and TI3-40 validation evidence.
+samples, summary, query hashes, archive integrity and the TI3-40 and solution
+validation evidence.
 
 ## Preserve the imported database
 

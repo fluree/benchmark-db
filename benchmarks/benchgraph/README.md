@@ -1,4 +1,4 @@
-# Pokec / Cypher — Fluree v4.2.8 benchmark results
+# Pokec / Cypher — Fluree v5.0.1 benchmark results
 
 > **Fluree can store and query graphs larger than RAM.** Fluree and Neo4j use disk-backed
 > storage, so the entire database does not have to fit in memory. **Memgraph and FalkorDB,
@@ -33,13 +33,13 @@ read/write kind.
 
 ## Results
 
-**[→ Full report: Fluree v4.2.8 vs native Memgraph, Neo4j & FalkorDB](reports/pokec/REPORT.md)**
+**[→ Full report: Fluree v5.0.1 vs native Memgraph, Neo4j & FalkorDB](reports/pokec/REPORT.md)**
 ([raw per-engine TSVs](reports/pokec/engines/) · [per-query medians](reports/pokec/summary.tsv) ·
 [durability verification](reports/pokec/engines/durability/) · [run metadata](reports/pokec/meta.json))
 
-**Fluree v4.2.8 has the lowest geometric-mean latency for reads and durable writes at
-all three scales.** At large (1.6 M nodes / 30.6 M edges), reads are **3.32–5.75× faster**
-and durable writes **1.94–2.63× faster** than FalkorDB, Memgraph and Neo4j.
+**Fluree v5.0.1 has the lowest geometric-mean latency for reads and durable writes at
+all three scales.** At large (1.6 M nodes / 30.6 M edges), reads are **4.49–7.78× faster**
+and durable writes **2.00–2.71× faster** than FalkorDB, Memgraph and Neo4j.
 
 All four engines complete **35/35 queries at every scale** on AWS `m7a.4xlarge` hardware
 (16 cores / 64 GB), with persistent client connections and per-commit durable writes.
@@ -59,33 +59,34 @@ Fluree is than each engine. **Bold = fastest in the row.**
 
 | scale | Fluree | Memgraph | Neo4j | FalkorDB | vs Memgraph | vs Neo4j | vs FalkorDB |
 |---|---|---|---|---|--:|--:|--:|
-| small | **2.63** | 3.25 | 2.93 | 3.15 | 1.24× faster | 1.11× faster | 1.20× faster |
-| medium | **2.40** | 3.70 | 3.56 | 3.62 | 1.54× faster | 1.48× faster | 1.51× faster |
-| large | **2.54** | 5.45 | 6.70 | 4.94 | 2.14× faster | 2.63× faster | 1.94× faster |
+| small | **2.37** | 3.25 | 2.93 | 3.15 | 1.37× faster | 1.23× faster | 1.33× faster |
+| medium | **2.41** | 3.70 | 3.56 | 3.62 | 1.53× faster | 1.47× faster | 1.50× faster |
+| large | **2.47** | 5.45 | 6.70 | 4.94 | 2.21× faster | 2.71× faster | 2.00× faster |
 
 **Read-only** (27 queries; Fluree lowest geometric mean at every scale):
 
 | scale | Fluree | Memgraph | Neo4j | FalkorDB | vs Memgraph | vs Neo4j | vs FalkorDB |
 |---|---|---|---|---|--:|--:|--:|
-| small | **0.71** | 1.54 | 3.38 | 0.88 | 2.18× faster | 4.79× faster | 1.25× faster |
-| medium | **1.29** | 3.86 | 6.56 | 2.42 | 3.01× faster | 5.10× faster | 1.88× faster |
-| large | **1.81** | 7.22 | 10.41 | 6.01 | 3.99× faster | 5.75× faster | 3.32× faster |
+| small | **0.69** | 1.54 | 3.38 | 0.88 | 2.24× faster | 4.91× faster | 1.29× faster |
+| medium | **1.12** | 3.86 | 6.56 | 2.42 | 3.44× faster | 5.83× faster | 2.15× faster |
+| large | **1.34** | 7.22 | 10.41 | 6.01 | 5.39× faster | 7.78× faster | 4.49× faster |
 
-The read advantage over the next-fastest engine grows from **1.25× at small to 3.32×
-at large**. At large, Fluree's five aggregate queries average **1.54 ms**, compared with
-221–266 ms for the other engines (**144–173× faster**). Fluree also leads the
+The read advantage over the next-fastest engine grows from **1.29× at small to 4.49×
+at large**. At large, Fluree's five aggregate queries average **0.51 ms**, compared with
+221–266 ms for the other engines (**436–524× faster**). Fluree also leads the
 neighbourhood and shortest-path category geometric means at that scale.
 
 Individual-query results show the limits of those averages. Fluree leads unfiltered
-three- and four-hop expansion at large; FalkorDB leads the expansion category overall
-(4.71 vs 6.13 ms) and point lookups (0.38 vs 0.47 ms). Fluree is the fastest engine on
-the large `shortest_path` query (1.88 ms vs Neo4j's 2.07 ms), while Memgraph is faster on
+two-, three- and four-hop expansion at large; FalkorDB leads the expansion category overall
+(4.71 vs 5.23 ms) and point lookups (0.38 vs 0.46 ms). Fluree is the fastest engine on
+the large `shortest_path` query (1.76 ms vs Neo4j's 2.07 ms), while Memgraph is faster on
 the other two path queries. The main write gap is the 100-row batch insert
-(`unwind_range_vertex_write`: 8.39 ms vs FalkorDB's 3.53 ms at large); Neo4j is also
-faster on `create__edge` at large (2.93 ms vs Fluree's 3.08 ms). Full timings
+(`unwind_range_vertex_write`: 6.69 ms vs FalkorDB's 3.53 ms at large); Fluree is the
+fastest engine on the other seven writes at large. Full timings
 and ratios are in the [per-query appendix](reports/pokec/REPORT.md#appendix--per-query-medians).
 
-Fluree v4.2.8 was measured November 19, 2026.
+Fluree v5.0.1 was measured December 3, 2026, with `FLUREE_REINDEX_MIN_BYTES=1048576`
+(1 MiB of novelty before a background reindex).
 Memgraph, Neo4j and FalkorDB were not re-run; their measurements are from September 11,
 2026, on the same instance type. The exact
 configuration is recorded in [meta.json](reports/pokec/meta.json). These are single-client
@@ -106,8 +107,8 @@ To reproduce the whole four-engine run on a box:
 
 ## Reproduce the published HTTP measurements
 
-Use the official Fluree v4.2.8 release binary and a freshly imported Pokec ledger with
-`FLUREE_STORAGE_FSYNC=wal` as described under Setup. The committed
+Use the official Fluree v5.0.1 release binary and a freshly imported Pokec ledger with
+`FLUREE_STORAGE_FSYNC=wal` and `FLUREE_REINDEX_MIN_BYTES=1048576` as described under Setup. The committed
 [`params_small.json`](params_small.json), [`params_medium.json`](params_medium.json), and
 [`params_large.json`](params_large.json) contain the exact draws shared by all four engines.
 Small/medium use 2 warmups + 5 measured requests per query; large uses 1 + 3.
@@ -157,14 +158,14 @@ mkdir -p data
 curl -L -o data/pokec_small_import.cypher \
   https://s3.eu-west-1.amazonaws.com/deps.memgraph.io/dataset/pokec/benchmark/pokec_small_import.cypher
 
-# 2. install the official Fluree v4.2.8 release binary (x86_64 Linux tarball; the release's
+# 2. install the official Fluree v5.0.1 release binary (x86_64 Linux tarball; the release's
 #    fluree-db-cli-installer.sh is the alternative) and put it on PATH
-fluree_release=https://github.com/fluree/db/releases/download/v4.2.8
-mkdir -p "$HOME/fluree-v4.2.8"
+fluree_release=https://github.com/fluree/db/releases/download/v5.0.1
+mkdir -p "$HOME/fluree-v5.0.1"
 curl -fL "$fluree_release/fluree-db-cli-x86_64-unknown-linux-gnu.tar.xz" \
-  | tar -xJ -C "$HOME/fluree-v4.2.8" --strip-components=1
-export PATH="$HOME/fluree-v4.2.8:$PATH"
-fluree --version   # fluree 4.2.8
+  | tar -xJ -C "$HOME/fluree-v5.0.1" --strip-components=1
+export PATH="$HOME/fluree-v5.0.1:$PATH"
+fluree --version   # fluree 5.0.1
 
 # 3. import the .cypher dump natively + serve over HTTP
 #    fluree create --from *.cypher ingests the exact same file Memgraph/Neo4j load —
@@ -172,7 +173,7 @@ fluree --version   # fluree 4.2.8
 mkdir -p fluree-data && cd fluree-data
 fluree init
 fluree create pokec --from ../data/pokec_small_import.cypher
-FLUREE_STORAGE_FSYNC=wal FLUREE_CYPHER_ALLOW_FULL_SCAN=1 \
+FLUREE_STORAGE_FSYNC=wal FLUREE_REINDEX_MIN_BYTES=1048576 FLUREE_CYPHER_ALLOW_FULL_SCAN=1 \
   fluree server run --listen-addr 127.0.0.1:8090
 ```
 

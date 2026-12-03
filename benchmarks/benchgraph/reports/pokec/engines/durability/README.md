@@ -9,13 +9,14 @@ in-memory engines for contrast. Raw `strace -c` output and runner TSVs are along
 |---|--:|--:|--:|--:|--:|---|
 | FalkorDB 4.20.4, AOF appendfsync always (measured) | 40 | 40 | 0 | 0 | 0 | yes |
 | FalkorDB 4.20.4, shipped default | 40 | 0 | 0 | 0 | 0 | no |
-| Fluree v4.2.8, FLUREE_STORAGE_FSYNC=wal (measured) | 40 | 44 | 2 | 4 | 108 | yes |
+| Fluree v5.0.1, FLUREE_STORAGE_FSYNC=wal, FLUREE_REINDEX_MIN_BYTES=1 MiB (measured) | 40 | 40 | 2 | 0 | 0 | yes |
 | Memgraph 3.11.0, shipped default | 40 | 0 | 0 | 0 | 0 | no |
 | Memgraph 3.11.0, --storage-wal-file-flush-every-n-tx=1 (measured) | 40 | 0 | 40 | 0 | 0 | yes |
 | Neo4j 5.26.30, default (measured) | 40 | 57 | 0 | 0 | 0 | yes |
 
-Fluree's `syncfs` calls are index-publish barriers and its `sync_file_range` calls are WAL
-write-back hints; the per-commit durability point is the WAL `fdatasync`. Neo4j issues more than
+Fluree's per-commit durability point is the WAL `fdatasync`: 40 for 40 commits. At the
+1 MiB reindex threshold no background index was published during this pass, so the trace has
+no `syncfs` index-publish barriers and no `sync_file_range` calls. Neo4j issues more than
 one `fdatasync` per commit (transaction log plus checkpoint). Both in-memory engines issue none
 in their shipped configuration.
 

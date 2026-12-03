@@ -41,7 +41,8 @@ fluree_count(){ curl -s -X POST http://127.0.0.1:8090/v1/fluree/query/pokec:main
 
 do_fluree(){ local s=$1; log "== fluree $s"; pkill -f "fluree server ru[n]"; sleep 2
   local d=~/pokec/v421-fluree-$s; rm -rf $d; mkdir -p $d; cd $d
-  export FLUREE_CYPHER_ALLOW_FULL_SCAN=1 FLUREE_STORAGE_FSYNC=wal; unset FLUREE_REINDEX_MIN_BYTES
+  export FLUREE_CYPHER_ALLOW_FULL_SCAN=1 FLUREE_STORAGE_FSYNC=wal FLUREE_REINDEX_MIN_BYTES=1048576  # 1 MiB novelty before a background reindex
+  log "fluree $s FLUREE_REINDEX_MIN_BYTES=$FLUREE_REINDEX_MIN_BYTES"
   $FBIN init >/dev/null; local t0=$SECONDS; $FBIN create pokec --from $(src_for $s) > $OUT/${s}_fluree_import.log 2>&1
   log "fluree import ${s}: $((SECONDS-t0))s $(grep -i imported $OUT/${s}_fluree_import.log | tail -1)"; sync
   nohup $FBIN server run --listen-addr 127.0.0.1:8090 > $OUT/${s}_fluree_server.log 2>&1 &

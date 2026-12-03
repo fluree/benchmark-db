@@ -2414,16 +2414,16 @@
     },
     {
       "query": "S2-02",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 30,
+      "new_rows": 30,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true
     },
     {
       "query": "S2-03",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 36,
+      "new_rows": 36,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true
@@ -2486,8 +2486,8 @@
     },
     {
       "query": "S2-11",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 1,
+      "new_rows": 1,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true
@@ -2502,8 +2502,8 @@
     },
     {
       "query": "S2-13",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 1,
+      "new_rows": 1,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true
@@ -2550,8 +2550,8 @@
     },
     {
       "query": "S2-19",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 1000,
+      "new_rows": 1000,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true
@@ -2590,16 +2590,16 @@
     },
     {
       "query": "S2-24",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 6,
+      "new_rows": 6,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true
     },
     {
       "query": "S2-25",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 4,
+      "new_rows": 4,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true
@@ -2638,8 +2638,8 @@
     },
     {
       "query": "S2-30",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 13,
+      "new_rows": 13,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true
@@ -2662,8 +2662,8 @@
     },
     {
       "query": "S2-33",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 25,
+      "new_rows": 25,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true
@@ -3070,8 +3070,8 @@
     },
     {
       "query": "S3-34",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 45,
+      "new_rows": 45,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true
@@ -3214,8 +3214,8 @@
     },
     {
       "query": "S4-02",
-      "ref_rows": 0,
-      "new_rows": 0,
+      "ref_rows": 1,
+      "new_rows": 1,
       "identical_bytes": true,
       "same_header": true,
       "same_row_multiset": true

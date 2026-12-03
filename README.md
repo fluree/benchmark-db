@@ -7,9 +7,9 @@ and other engines, with datasets, hardware, versions, raw timings and setup comm
 
 | RDF / SPARQL · [DBLP-core](benchmarks/sparqloscope/reports/dblp-core/REPORT.md) | Property graph / Cypher · [Pokec](benchmarks/benchgraph/reports/pokec/REPORT.md) |
 |---|---|
-| **12.6× faster than QLever · 18.6× faster than Virtuoso** | **3.32–5.75× faster reads · 1.94–2.63× faster durable writes** than FalkorDB, Memgraph and Neo4j |
-| Fluree **v4.2.8** · 561 M triples · **105/105 queries complete** | Fluree **v4.2.8** · 1.6 M nodes / 30.6 M edges · **35/35 queries complete** |
-| **16.1 ms** penalized geometric-mean latency (P=2) | **1.81 ms reads · 2.54 ms durable writes**, geometric means at large scale |
+| **17.3× faster than QLever · 25.6× faster than Virtuoso** | **4.49–7.78× faster reads · 2.00–2.71× faster durable writes** than FalkorDB, Memgraph and Neo4j |
+| Fluree **v5.0.1** · 561 M triples · **105/105 queries complete** | Fluree **v5.0.1** · 1.6 M nodes / 30.6 M edges · **35/35 queries complete** |
+| **11.7 ms** penalized geometric-mean latency (P=2) | **1.34 ms reads · 2.47 ms durable writes**, geometric means at large scale |
 
 Each comparison uses its own workload and protocol; timings are comparable within a
 benchmark. **The DBLP-core and Pokec charts show latency (lower is faster); the BSBM
@@ -18,17 +18,17 @@ correctness notes accompany each report.
 
 ## RDF / SPARQL — DBLP-core: 7 engines, matched hardware
 
-**Fluree v4.2.8 answers all 105 queries with a 16.1 ms geometric mean** on
-561 million triples. QLever averages 202.4 ms and Virtuoso 299.7 ms—**12.6× and
-18.6× Fluree's latency**, respectively. All seven engines use matching AWS
+**Fluree v5.0.1 answers all 105 queries with an 11.7 ms geometric mean** on
+561 million triples. QLever averages 202.4 ms and Virtuoso 299.7 ms—**17.3× and
+25.6× Fluree's latency**, respectively. All seven engines use matching AWS
 `m7a.4xlarge` hardware (16 cores / 64 GB).
 
 ![DBLP-core geometric-mean query time, all 7 engines on matched hardware; lower is faster](assets/dblp-core-geomean.svg)
 
-| metric | **Fluree v4.2.8** | QLever | Virtuoso | MillenniumDB | Jena | Oxigraph | Blazegraph |
+| metric | **Fluree v5.0.1** | QLever | Virtuoso | MillenniumDB | Jena | Oxigraph | Blazegraph |
 |---|---|---|---|---|---|---|---|
 | **queries passed** | **105/105** | 105/105 | 103/105 | 103/105 | 34/105 | 39/105 | 3/105 |
-| **geo mean (P=2)** | **16.1 ms (1.0×)** | 202.4 ms (12.6×) | 299.7 ms (18.6×) | 1,664.2 ms (103.4×) | 67.7 s (4204.2×) | 87.0 s (5408.7×) | 332.9 s (20684.6×) |
+| **geo mean (P=2)** | **11.7 ms (1.0×)** | 202.4 ms (17.3×) | 299.7 ms (25.6×) | 1,664.2 ms (142.2×) | 67.7 s (5780.7×) | 87.0 s (7436.9×) | 332.9 s (28441.0×) |
 
 _Geometric mean uses all 105 queries; failures count as 2× the 180-second timeout
 (SPARQLoscope P=2). Lower is faster. The full report includes P=10 and per-query results._
@@ -37,10 +37,9 @@ _Geometric mean uses all 105 queries; failures count as 2× the 180-second timeo
 [per-engine raw TSVs](benchmarks/sparqloscope/reports/dblp-core/engines/) ·
 [run metadata & setup facts](benchmarks/sparqloscope/reports/dblp-core/meta.json)
 
-Fluree: v4.2.8, measured November 19, 2026, on the ledger imported
-November 12, 2026 (not re-imported). Other engines: June 11, 2026, on the same
-instance class and dataset.
-[Reproduce the Fluree v4.2.8 run](benchmarks/sparqloscope/reports/dblp-core/v428-release/REPORT.md).
+Fluree: v5.0.1, measured December 3, 2026, on a ledger freshly imported the same day.
+Other engines: June 11, 2026, on the same instance class and dataset.
+[Reproduce the Fluree v5.0.1 run](benchmarks/sparqloscope/reports/dblp-core/v501-release/REPORT.md).
 
 ## Property graph / Cypher — Pokec: reads and durable writes
 
@@ -50,14 +49,14 @@ instance class and dataset.
 > impose limits on disk-backed engines. See the [storage-mode comparison](benchmarks/benchgraph/README.md)
 > for details, including Memgraph's separate on-disk mode, which was not tested.
 
-**3.32–5.75× faster reads and 1.94–2.63× faster durable writes** on Pokec's
+**4.49–7.78× faster reads and 2.00–2.71× faster durable writes** on Pokec's
 1.6 million nodes and 30.6 million edges, compared with FalkorDB, Memgraph and Neo4j.
 Fluree has the lowest geometric-mean latency for both reads and writes at all three
 measured scales. All four engines run on AWS `m7a.4xlarge` hardware (16 cores / 64 GB).
 
-![Pokec reads across three graph sizes: Fluree v4.2.8 has the lowest geometric-mean latency at each scale; lower is faster](assets/pokec-reads-scaling.svg)
+![Pokec reads across three graph sizes: Fluree v5.0.1 has the lowest geometric-mean latency at each scale; lower is faster](assets/pokec-reads-scaling.svg)
 
-![Pokec durable writes across three graph sizes: Fluree v4.2.8 has the lowest geometric-mean latency at each scale; lower is faster](assets/pokec-writes-scaling.svg)
+![Pokec durable writes across three graph sizes: Fluree v5.0.1 has the lowest geometric-mean latency at each scale; lower is faster](assets/pokec-writes-scaling.svg)
 
 Geometric means of per-query medians: **27 reads and 8 writes**, measured separately
 with persistent client connections. Every engine uses per-commit durable writes;
@@ -67,14 +66,14 @@ completion does not imply identical results. The
 [report's correctness notes](benchmarks/benchgraph/reports/pokec/REPORT.md#5-methodology--caveats)
 detail differences on two read queries at small/medium scale. Some individual queries
 favor other engines; for example, FalkorDB's large-scale 100-row batch insert
-(`unwind_range_vertex_write`) is 2.38× faster (3.53 vs 8.39 ms).
+(`unwind_range_vertex_write`) is 1.89× faster (3.53 vs 6.69 ms).
 
 → **[Full Pokec report](benchmarks/benchgraph/reports/pokec/REPORT.md)** ·
 [results at all three scales & reproduction](benchmarks/benchgraph/README.md) ·
 [raw timings](benchmarks/benchgraph/reports/pokec/engines/) ·
 [run metadata](benchmarks/benchgraph/reports/pokec/meta.json)
 
-Fluree: v4.2.8, measured November 19, 2026. Other engines:
+Fluree: v5.0.1, measured December 3, 2026. Other engines:
 September 11, 2026, on the same instance type.
 
 ## RDF / SPARQL throughput — BSBM: QLever and Virtuoso
@@ -123,14 +122,13 @@ measured September 2026, not re-run.
 ## Other benchmarks
 
 These are separate measurements; each report records its own engine versions, hardware
-and configuration. WGPB was measured November 14, 2026, using Fluree v4.2.7;
-Wikidata-truthy was measured November 19, 2026, using Fluree v4.2.8 (the other engines
-in that report were measured in June 2026).
+and configuration. WGPB and Wikidata-truthy were measured December 3, 2026, using
+Fluree v5.0.1 (the other engines in the Wikidata-truthy report were measured in June 2026).
 
 | Benchmark | Dataset | Fluree completed | Fluree geometric mean | Comparison |
 |---|---|---:|---:|---|
-| [Wikidata-truthy / SPARQLoscope — Fluree v4.2.8](benchmarks/sparqloscope/reports/wikidata-truthy/REPORT.md) | 8.181 B distinct triples | 105/105 | 270.9 ms | QLever: 14.1× the latency |
-| [Wikidata Graph Pattern Benchmark — Fluree v4.2.7](benchmarks/wgpb/reports/wikidata-all/REPORT.md) | 21.127 B distinct triples | 850/850 | 14.364 ms | Fluree only |
+| [Wikidata-truthy / SPARQLoscope — Fluree v5.0.1](benchmarks/sparqloscope/reports/wikidata-truthy/REPORT.md) | 8.181 B distinct triples | 105/105 | 148.1 ms | QLever: 25.9× the latency |
+| [Wikidata Graph Pattern Benchmark — Fluree v5.0.1](benchmarks/wgpb/reports/wikidata-all/REPORT.md) | 21.127 B distinct triples | 850/850 | 13.935 ms | Fluree only |
 
 WGPB uses the full Wikidata all-dump: 21.512 billion input records reconcile to
 21.127 billion distinct triples. The run used one warmup and three measured HTTP
@@ -150,10 +148,10 @@ On Ubuntu 24.04 x86_64, with curl, pigz, Python 3, coreutils and xz-utils instal
 bash benchmarks/sparqloscope/reproduce-dblp-fluree.sh /path/to/new-run
 ```
 
-The script installs the official Fluree v4.2.8 release binary, verifies the installer,
+The script installs the official Fluree v5.0.1 release binary, verifies the installer,
 binary and dataset checksums, imports a fresh ledger, runs all 105 queries, and saves
 timings and responses.
-See the [run instructions](benchmarks/sparqloscope/reports/dblp-core/v428-release/REPORT.md)
+See the [run instructions](benchmarks/sparqloscope/reports/dblp-core/v501-release/REPORT.md)
 for hardware requirements. Dataset sources are pinned under
 [SPARQLoscope datasets](benchmarks/sparqloscope/datasets/), with copies in
 `s3://fluree-benchmark-data/`.

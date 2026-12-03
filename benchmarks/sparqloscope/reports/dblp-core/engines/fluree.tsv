@@ -1,316 +1,316 @@
 query_id	description	run	status	time_ms	result_size	error
-date-day	DAY function	1	200	0.709	6	
-date-day	DAY function	2	200	0.625	6	
-date-day	DAY function	3	200	0.555	6	
-date-month	MONTH function	1	200	0.451	6	
-date-month	MONTH function	2	200	0.596	6	
-date-month	MONTH function	3	200	0.718	6	
-date-year	YEAR function	1	200	40.157	16	
-date-year	YEAR function	2	200	40.120	16	
-date-year	YEAR function	3	200	40.126	16	
-distinct-count-object-high-multiplicity	COUNT DISTINCT, for object with high multiplicity	1	200	0.805	9	
-distinct-count-object-high-multiplicity	COUNT DISTINCT, for object with high multiplicity	2	200	1.132	9	
-distinct-count-object-high-multiplicity	COUNT DISTINCT, for object with high multiplicity	3	200	0.969	9	
-distinct-count-object-low-multiplicity	COUNT DISTINCT, for object with low multiplicity	1	200	0.762	15	
-distinct-count-object-low-multiplicity	COUNT DISTINCT, for object with low multiplicity	2	200	0.909	15	
-distinct-count-object-low-multiplicity	COUNT DISTINCT, for object with low multiplicity	3	200	0.709	15	
-distinct-count-object-wrong-sort-order	COUNT DISTINCT, for object but not sorted by object	1	200	807.724	8	
-distinct-count-object-wrong-sort-order	COUNT DISTINCT, for object but not sorted by object	2	200	802.113	8	
-distinct-count-object-wrong-sort-order	COUNT DISTINCT, for object but not sorted by object	3	200	813.441	8	
-exists-join-2-large-large-with-large-result	EXISTS JOIN of two large predicates with a reasonably large join result	1	200	19.343	15	
-exists-join-2-large-large-with-large-result	EXISTS JOIN of two large predicates with a reasonably large join result	2	200	20.120	15	
-exists-join-2-large-large-with-large-result	EXISTS JOIN of two large predicates with a reasonably large join result	3	200	19.284	15	
-exists-join-2-large-large-with-small-join-result-1	EXISTS JOIN of two large predicates with a small join result	1	200	23.626	11	
-exists-join-2-large-large-with-small-join-result-1	EXISTS JOIN of two large predicates with a small join result	2	200	23.258	11	
-exists-join-2-large-large-with-small-join-result-1	EXISTS JOIN of two large predicates with a small join result	3	200	23.399	11	
-exists-join-2-large-large-with-small-join-result-2	EXISTS JOIN of two large predicates with a small join result	1	200	23.725	11	
-exists-join-2-large-large-with-small-join-result-2	EXISTS JOIN of two large predicates with a small join result	2	200	23.518	11	
-exists-join-2-large-large-with-small-join-result-2	EXISTS JOIN of two large predicates with a small join result	3	200	23.562	11	
-exists-join-3-chain-1	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	1	200	235.825	15	
-exists-join-3-chain-1	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	2	200	235.731	15	
-exists-join-3-chain-1	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	3	200	235.931	15	
-exists-join-3-chain-2	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	1	200	2245.026	15	
-exists-join-3-chain-2	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	2	200	2244.762	15	
-exists-join-3-chain-2	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	3	200	2246.204	15	
-exists-join-3-star-1	EXISTS JOIN star of three large predicates with the largest sum of join sizes	1	200	1188.454	15	
-exists-join-3-star-1	EXISTS JOIN star of three large predicates with the largest sum of join sizes	2	200	1143.593	15	
-exists-join-3-star-1	EXISTS JOIN star of three large predicates with the largest sum of join sizes	3	200	1169.497	15	
-exists-join-3-star-2	EXISTS JOIN star of three large predicates with the largest sum of join sizes	1	200	84.278	15	
-exists-join-3-star-2	EXISTS JOIN star of three large predicates with the largest sum of join sizes	2	200	84.791	15	
-exists-join-3-star-2	EXISTS JOIN star of three large predicates with the largest sum of join sizes	3	200	82.690	15	
-exists-join-large-large	EXISTS JOIN of two large predicates	1	200	112.341	15	
-exists-join-large-large	EXISTS JOIN of two large predicates	2	200	112.027	15	
-exists-join-large-large	EXISTS JOIN of two large predicates	3	200	108.400	15	
-exists-join-large-small	EXISTS JOIN of a large and a small predicate	1	200	0.606	11	
-exists-join-large-small	EXISTS JOIN of a large and a small predicate	2	200	0.856	11	
-exists-join-large-small	EXISTS JOIN of a large and a small predicate	3	200	0.786	11	
-exists-join-small-large	EXISTS JOIN of a small and a large predicate	1	200	0.611	11	
-exists-join-small-large	EXISTS JOIN of a small and a large predicate	2	200	1.058	11	
-exists-join-small-large	EXISTS JOIN of a small and a large predicate	3	200	0.842	11	
-filter-few-results	FILTER that filters out most rows and has few results	1	200	145.109	8	
-filter-few-results	FILTER that filters out most rows and has few results	2	200	143.968	8	
-filter-few-results	FILTER that filters out most rows and has few results	3	200	140.454	8	
-filter-language-en	FILTER on string predicate for only English literals	1	200	0.762	8	
-filter-language-en	FILTER on string predicate for only English literals	2	200	0.998	8	
-filter-language-en	FILTER on string predicate for only English literals	3	200	0.667	8	
-filter-many-results	FILTER that filters out few rows and has many results	1	200	143.717	16	
-filter-many-results	FILTER that filters out few rows and has many results	2	200	142.787	16	
-filter-many-results	FILTER that filters out few rows and has many results	3	200	153.170	16	
-group-by-complex-aggregate	GROUP BY with COUNT and MIN and MAX and SAMPLE	1	200	399.122	1453	
-group-by-complex-aggregate	GROUP BY with COUNT and MIN and MAX and SAMPLE	2	200	402.840	1453	
-group-by-complex-aggregate	GROUP BY with COUNT and MIN and MAX and SAMPLE	3	200	398.480	1453	
-group-by-count-object-high-multiplicity	GROUP BY with COUNT, for object with high multiplicity	1	200	3.422	507	
-group-by-count-object-high-multiplicity	GROUP BY with COUNT, for object with high multiplicity	2	200	4.248	507	
-group-by-count-object-high-multiplicity	GROUP BY with COUNT, for object with high multiplicity	3	200	3.513	507	
-group-by-count-object-low-multiplicity	GROUP BY with COUNT, for object with low multiplicity	1	200	144.582	633	
-group-by-count-object-low-multiplicity	GROUP BY with COUNT, for object with low multiplicity	2	200	144.632	633	
-group-by-count-object-low-multiplicity	GROUP BY with COUNT, for object with low multiplicity	3	200	144.348	633	
-group-by-count-object-wrong-sort-order	GROUP BY with COUNT, for object but not sorted by object	1	200	395.688	441	
-group-by-count-object-wrong-sort-order	GROUP BY with COUNT, for object but not sorted by object	2	200	396.442	441	
-group-by-count-object-wrong-sort-order	GROUP BY with COUNT, for object but not sorted by object	3	200	394.151	441	
-group-by-implicit-numeric-avg	Implicit GROUP BY with AVG on numeric predicate	1	200	36.404	40	
-group-by-implicit-numeric-avg	Implicit GROUP BY with AVG on numeric predicate	2	200	36.187	40	
-group-by-implicit-numeric-avg	Implicit GROUP BY with AVG on numeric predicate	3	200	36.628	40	
-group-by-implicit-numeric-baseline	Implicit GROUP BY with COUNT on numeric predicate as baseline	1	200	0.723	14	
-group-by-implicit-numeric-baseline	Implicit GROUP BY with COUNT on numeric predicate as baseline	2	200	0.616	14	
-group-by-implicit-numeric-baseline	Implicit GROUP BY with COUNT on numeric predicate as baseline	3	200	0.612	14	
-group-by-implicit-numeric-max	Implicit GROUP BY with MAX on numeric predicate	1	200	0.478	8	
-group-by-implicit-numeric-max	Implicit GROUP BY with MAX on numeric predicate	2	200	0.696	8	
-group-by-implicit-numeric-max	Implicit GROUP BY with MAX on numeric predicate	3	200	0.602	8	
-group-by-implicit-numeric-min	Implicit GROUP BY with MIN on numeric predicate	1	200	0.451	6	
-group-by-implicit-numeric-min	Implicit GROUP BY with MIN on numeric predicate	2	200	0.687	6	
-group-by-implicit-numeric-min	Implicit GROUP BY with MIN on numeric predicate	3	200	0.564	6	
-group-by-implicit-numeric-sum	Implicit GROUP BY with SUM on numeric predicate	1	200	38.357	13	
-group-by-implicit-numeric-sum	Implicit GROUP BY with SUM on numeric predicate	2	200	38.556	13	
-group-by-implicit-numeric-sum	Implicit GROUP BY with SUM on numeric predicate	3	200	38.401	13	
-group-by-implicit-string-baseline	Implicit GROUP BY with COUNT on string predicate as baseline	1	200	0.512	15	
-group-by-implicit-string-baseline	Implicit GROUP BY with COUNT on string predicate as baseline	2	200	0.809	15	
-group-by-implicit-string-baseline	Implicit GROUP BY with COUNT on string predicate as baseline	3	200	0.621	15	
-group-by-implicit-string-max	Implicit GROUP BY with MAX on string predicate	1	200	0.630	29	
-group-by-implicit-string-max	Implicit GROUP BY with MAX on string predicate	2	200	0.931	29	
-group-by-implicit-string-max	Implicit GROUP BY with MAX on string predicate	3	200	0.784	29	
-group-by-implicit-string-min	Implicit GROUP BY with MIN on string predicate	1	200	0.581	31	
-group-by-implicit-string-min	Implicit GROUP BY with MIN on string predicate	2	200	0.921	31	
-group-by-implicit-string-min	Implicit GROUP BY with MIN on string predicate	3	200	0.768	31	
-group-by-string-groupconcat	GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity	1	200	50.276	14	
-group-by-string-groupconcat	GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity	2	200	49.937	14	
-group-by-string-groupconcat	GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity	3	200	51.056	14	
-join-2-large-large-with-large-result	JOIN of two large predicates with a reasonably large result	1	200	22.005	16	
-join-2-large-large-with-large-result	JOIN of two large predicates with a reasonably large result	2	200	21.763	16	
-join-2-large-large-with-large-result	JOIN of two large predicates with a reasonably large result	3	200	22.057	16	
-join-2-large-large-with-small-result	JOIN of two large predicates with a small result	1	200	33.842	11	
-join-2-large-large-with-small-result	JOIN of two large predicates with a small result	2	200	33.591	11	
-join-2-large-large-with-small-result	JOIN of two large predicates with a small result	3	200	34.612	11	
-join-2-large-large	JOIN of two large predicates	1	200	0.514	15	
-join-2-large-large	JOIN of two large predicates	2	200	0.810	15	
-join-2-large-large	JOIN of two large predicates	3	200	0.744	15	
-join-2-large-small	JOIN of a large and a small predicate	1	200	0.526	11	
-join-2-large-small	JOIN of a large and a small predicate	2	200	0.777	11	
-join-2-large-small	JOIN of a large and a small predicate	3	200	0.673	11	
-join-2-largest-result	JOIN of two predicates with the largest possible result	1	200	22.117	16	
-join-2-largest-result	JOIN of two predicates with the largest possible result	2	200	23.118	16	
-join-2-largest-result	JOIN of two predicates with the largest possible result	3	200	21.786	16	
-join-2-small-large	JOIN of a small and a large predicate	1	200	0.617	11	
-join-2-small-large	JOIN of a small and a large predicate	2	200	0.923	11	
-join-2-small-large	JOIN of a small and a large predicate	3	200	0.634	11	
-join-3-chain-largest-sum-of-join-sizes	JOIN chain of three large predicates with the largest sum of join sizes	1	200	237.036	16	
-join-3-chain-largest-sum-of-join-sizes	JOIN chain of three large predicates with the largest sum of join sizes	2	200	236.941	16	
-join-3-chain-largest-sum-of-join-sizes	JOIN chain of three large predicates with the largest sum of join sizes	3	200	237.156	16	
-join-3-star-largest-sum-of-join-sizes	JOIN star of three large predicates with the largest sum of join sizes	1	200	100.469	15	
-join-3-star-largest-sum-of-join-sizes	JOIN star of three large predicates with the largest sum of join sizes	2	200	98.035	15	
-join-3-star-largest-sum-of-join-sizes	JOIN star of three large predicates with the largest sum of join sizes	3	200	99.301	15	
-join-xlarge-chain-on-small-predicates	JOIN chain of many small predicates	1	200	0.799	8	
-join-xlarge-chain-on-small-predicates	JOIN chain of many small predicates	2	200	0.964	8	
-join-xlarge-chain-on-small-predicates	JOIN chain of many small predicates	3	200	0.728	8	
-join-xlarge-star-on-small-predicates	JOIN star of many small predicates	1	200	0.761	8	
-join-xlarge-star-on-small-predicates	JOIN star of many small predicates	2	200	1.041	8	
-join-xlarge-star-on-small-predicates	JOIN star of many small predicates	3	200	0.837	8	
-minus-join-2-large-large-with-large-result	MINUS JOIN of two large predicates with a reasonably large join result	1	200	19.326	8	
-minus-join-2-large-large-with-large-result	MINUS JOIN of two large predicates with a reasonably large join result	2	200	18.688	8	
-minus-join-2-large-large-with-large-result	MINUS JOIN of two large predicates with a reasonably large join result	3	200	19.734	8	
-minus-join-2-large-large-with-small-join-result-1	MINUS JOIN of two large predicates with a small join result	1	200	25.146	14	
-minus-join-2-large-large-with-small-join-result-1	MINUS JOIN of two large predicates with a small join result	2	200	25.178	14	
-minus-join-2-large-large-with-small-join-result-1	MINUS JOIN of two large predicates with a small join result	3	200	25.098	14	
-minus-join-2-large-large-with-small-join-result-2	MINUS JOIN of two large predicates with a small join result	1	200	23.769	14	
-minus-join-2-large-large-with-small-join-result-2	MINUS JOIN of two large predicates with a small join result	2	200	23.810	14	
-minus-join-2-large-large-with-small-join-result-2	MINUS JOIN of two large predicates with a small join result	3	200	24.032	14	
-minus-join-3-chain-1	MINUS JOIN chain of three large predicates with the largest sum of join sizes	1	200	228.077	8	
-minus-join-3-chain-1	MINUS JOIN chain of three large predicates with the largest sum of join sizes	2	200	228.099	8	
-minus-join-3-chain-1	MINUS JOIN chain of three large predicates with the largest sum of join sizes	3	200	228.223	8	
-minus-join-3-chain-2	MINUS JOIN chain of three large predicates with the largest sum of join sizes	1	200	2243.492	8	
-minus-join-3-chain-2	MINUS JOIN chain of three large predicates with the largest sum of join sizes	2	200	2246.227	8	
-minus-join-3-chain-2	MINUS JOIN chain of three large predicates with the largest sum of join sizes	3	200	2246.613	8	
-minus-join-3-star-1	MINUS JOIN star of three large predicates with the largest sum of join sizes	1	200	1061.611	8	
-minus-join-3-star-1	MINUS JOIN star of three large predicates with the largest sum of join sizes	2	200	1065.792	8	
-minus-join-3-star-1	MINUS JOIN star of three large predicates with the largest sum of join sizes	3	200	1062.422	8	
-minus-join-3-star-2	MINUS JOIN star of three large predicates with the largest sum of join sizes	1	200	82.184	8	
-minus-join-3-star-2	MINUS JOIN star of three large predicates with the largest sum of join sizes	2	200	82.156	8	
-minus-join-3-star-2	MINUS JOIN star of three large predicates with the largest sum of join sizes	3	200	80.855	8	
-minus-join-large-large	MINUS JOIN of two large predicates	1	200	106.098	16	
-minus-join-large-large	MINUS JOIN of two large predicates	2	200	106.703	16	
-minus-join-large-large	MINUS JOIN of two large predicates	3	200	110.545	16	
-minus-join-large-small	MINUS JOIN of a large and a small predicate	1	200	0.608	16	
-minus-join-large-small	MINUS JOIN of a large and a small predicate	2	200	0.745	16	
-minus-join-large-small	MINUS JOIN of a large and a small predicate	3	200	0.713	16	
-minus-join-small-large	MINUS JOIN of a small and a large predicate	1	200	0.665	8	
-minus-join-small-large	MINUS JOIN of a small and a large predicate	2	200	0.786	8	
-minus-join-small-large	MINUS JOIN of a small and a large predicate	3	200	0.627	8	
-multicolumn-join-large	Multicolumn JOIN large	1	200	1095.143	15	
-multicolumn-join-large	Multicolumn JOIN large	2	200	1101.048	15	
-multicolumn-join-large	Multicolumn JOIN large	3	200	1095.291	15	
-multicolumn-join-small	Multicolumn JOIN small	1	200	0.582	8	
-multicolumn-join-small	Multicolumn JOIN small	2	200	0.901	8	
-multicolumn-join-small	Multicolumn JOIN small	3	200	0.756	8	
-number-of-blank-nodes	Total number of blank nodes	1	200	1.927	16	
-number-of-blank-nodes	Total number of blank nodes	2	200	2.901	16	
-number-of-blank-nodes	Total number of blank nodes	3	200	2.278	16	
-number-of-literals	Total number of literals	1	200	0.541	16	
-number-of-literals	Total number of literals	2	200	0.795	16	
-number-of-literals	Total number of literals	3	200	0.695	16	
-number-of-objects	Total number of distinct objects	1	200	1.218	16	
-number-of-objects	Total number of distinct objects	2	200	1.258	16	
-number-of-objects	Total number of distinct objects	3	200	1.021	16	
-number-of-predicates	Total number of distinct predicates	1	200	0.518	9	
-number-of-predicates	Total number of distinct predicates	2	200	0.746	9	
-number-of-predicates	Total number of distinct predicates	3	200	0.567	9	
-number-of-subjects	Total number of distinct subjects	1	200	1.112	15	
-number-of-subjects	Total number of distinct subjects	2	200	1.110	15	
-number-of-subjects	Total number of distinct subjects	3	200	1.063	15	
-number-of-triples	Total number of triples	1	200	0.497	16	
-number-of-triples	Total number of triples	2	200	0.718	16	
-number-of-triples	Total number of triples	3	200	0.544	16	
-numeric-abs	ABS function	1	200	43.295	13	
-numeric-abs	ABS function	2	200	43.245	13	
-numeric-abs	ABS function	3	200	43.294	13	
-numeric-add	Addition	1	200	41.096	13	
-numeric-add	Addition	2	200	40.839	13	
-numeric-add	Addition	3	200	40.931	13	
-numeric-baseline	Baseline for numeric queries	1	200	38.681	13	
-numeric-baseline	Baseline for numeric queries	2	200	38.958	13	
-numeric-baseline	Baseline for numeric queries	3	200	38.912	13	
-numeric-ceil	CEIL function	1	200	43.478	13	
-numeric-ceil	CEIL function	2	200	43.298	13	
-numeric-ceil	CEIL function	3	200	43.240	13	
-numeric-filter-bin-search-fifty-fifty	Numeric FILTER that filters out 50 percent of the values	1	200	0.801	14	
-numeric-filter-bin-search-fifty-fifty	Numeric FILTER that filters out 50 percent of the values	2	200	1.104	14	
-numeric-filter-bin-search-fifty-fifty	Numeric FILTER that filters out 50 percent of the values	3	200	0.968	14	
-numeric-filter-bin-search-ninetyfive-five	Numeric FILTER that filters out 95 percent of the values	1	200	0.896	13	
-numeric-filter-bin-search-ninetyfive-five	Numeric FILTER that filters out 95 percent of the values	2	200	1.113	13	
-numeric-filter-bin-search-ninetyfive-five	Numeric FILTER that filters out 95 percent of the values	3	200	0.880	13	
-numeric-filter-bin-search-seventy-thirty	Numeric FILTER that filters out 70 percent of the values	1	200	0.654	14	
-numeric-filter-bin-search-seventy-thirty	Numeric FILTER that filters out 70 percent of the values	2	200	0.838	14	
-numeric-filter-bin-search-seventy-thirty	Numeric FILTER that filters out 70 percent of the values	3	200	0.911	14	
-numeric-floor	FLOOR function	1	200	43.292	13	
-numeric-floor	FLOOR function	2	200	43.325	13	
-numeric-floor	FLOOR function	3	200	43.582	13	
-numeric-greater	Greater than	1	200	0.834	12	
-numeric-greater	Greater than	2	200	1.165	12	
-numeric-greater	Greater than	3	200	1.055	12	
-numeric-round	ROUND function	1	200	43.480	13	
-numeric-round	ROUND function	2	200	43.404	13	
-numeric-round	ROUND function	3	200	43.477	13	
-optional-join-2-large-large-with-large-result	OPTIONAL JOIN of two large predicates with a reasonably large join result	1	200	23.835	16	
-optional-join-2-large-large-with-large-result	OPTIONAL JOIN of two large predicates with a reasonably large join result	2	200	23.838	16	
-optional-join-2-large-large-with-large-result	OPTIONAL JOIN of two large predicates with a reasonably large join result	3	200	24.044	16	
-optional-join-2-large-large-with-small-join-result-1	OPTIONAL JOIN of two large predicates with a small join result	1	200	35.750	14	
-optional-join-2-large-large-with-small-join-result-1	OPTIONAL JOIN of two large predicates with a small join result	2	200	35.660	14	
-optional-join-2-large-large-with-small-join-result-1	OPTIONAL JOIN of two large predicates with a small join result	3	200	35.561	14	
-optional-join-2-large-large-with-small-join-result-2	OPTIONAL JOIN of two large predicates with a small join result	1	200	29.651	14	
-optional-join-2-large-large-with-small-join-result-2	OPTIONAL JOIN of two large predicates with a small join result	2	200	29.445	14	
-optional-join-2-large-large-with-small-join-result-2	OPTIONAL JOIN of two large predicates with a small join result	3	200	29.537	14	
-optional-join-3-chain-1	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	1	200	243.462	16	
-optional-join-3-chain-1	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	2	200	242.482	16	
-optional-join-3-chain-1	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	3	200	242.704	16	
-optional-join-3-chain-2	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	1	200	812.808	16	
-optional-join-3-chain-2	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	2	200	814.043	16	
-optional-join-3-chain-2	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	3	200	813.862	16	
-optional-join-3-star-1	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	1	200	112.379	15	
-optional-join-3-star-1	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	2	200	113.237	15	
-optional-join-3-star-1	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	3	200	112.451	15	
-optional-join-3-star-2	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	1	200	233.555	15	
-optional-join-3-star-2	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	2	200	233.254	15	
-optional-join-3-star-2	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	3	200	233.217	15	
-optional-join-large-large	OPTIONAL JOIN of two large predicates	1	200	133.694	16	
-optional-join-large-large	OPTIONAL JOIN of two large predicates	2	200	136.483	16	
-optional-join-large-large	OPTIONAL JOIN of two large predicates	3	200	129.918	16	
-optional-join-large-small	OPTIONAL JOIN of a large and a small predicate	1	200	0.722	16	
-optional-join-large-small	OPTIONAL JOIN of a large and a small predicate	2	200	0.867	16	
-optional-join-large-small	OPTIONAL JOIN of a large and a small predicate	3	200	0.598	16	
-optional-join-small-large	OPTIONAL JOIN of a small and a large predicate	1	200	0.528	11	
-optional-join-small-large	OPTIONAL JOIN of a small and a large predicate	2	200	0.786	11	
-optional-join-small-large	OPTIONAL JOIN of a small and a large predicate	3	200	0.601	11	
-regex-3-contains	CONTAINS filter with fixed string of length 3	1	200	117.185	13	
-regex-3-contains	CONTAINS filter with fixed string of length 3	2	200	117.148	13	
-regex-3-contains	CONTAINS filter with fixed string of length 3	3	200	116.643	13	
-regex-3-fixed	REGEX filter with fixed string of length 3	1	200	474.912	13	
-regex-3-fixed	REGEX filter with fixed string of length 3	2	200	493.703	13	
-regex-3-fixed	REGEX filter with fixed string of length 3	3	200	491.068	13	
-regex-3	REGEX filter with expression of length 3	1	200	602.709	13	
-regex-3	REGEX filter with expression of length 3	2	200	585.904	13	
-regex-3	REGEX filter with expression of length 3	3	200	597.083	13	
-regex-prefix-1	REGEX filter with prefix of length 1	1	200	58.604	13	
-regex-prefix-1	REGEX filter with prefix of length 1	2	200	56.727	13	
-regex-prefix-1	REGEX filter with prefix of length 1	3	200	56.175	13	
-regex-prefix-2	REGEX filter with prefix of length 2	1	200	20.718	12	
-regex-prefix-2	REGEX filter with prefix of length 2	2	200	21.243	12	
-regex-prefix-2	REGEX filter with prefix of length 2	3	200	22.594	12	
-regex-prefix-3	REGEX filter with prefix of length 3	1	200	13.500	11	
-regex-prefix-3	REGEX filter with prefix of length 3	2	200	10.343	11	
-regex-prefix-3	REGEX filter with prefix of length 3	3	200	8.603	11	
-result-size-large	Export 1M tuples	1	200	416.228	101913412	
-result-size-large	Export 1M tuples	2	200	435.174	101913412	
-result-size-large	Export 1M tuples	3	200	414.812	101913412	
-result-size-medium	Export 100K tuples	1	200	40.913	10189684	
-result-size-medium	Export 100K tuples	2	200	40.584	10189684	
-result-size-medium	Export 100K tuples	3	200	44.320	10189684	
-result-size-small	Export 1000 tuples	1	200	4.209	101876	
-result-size-small	Export 1000 tuples	2	200	7.443	101876	
-result-size-small	Export 1000 tuples	3	200	3.317	101876	
-result-size-tiny	Export 10 tuples	1	200	2.672	1016	
-result-size-tiny	Export 10 tuples	2	200	6.981	1016	
-result-size-tiny	Export 10 tuples	3	200	2.672	1016	
-result-size-xlarge	Export 10M tuples	1	200	4128.337	1019046484	
-result-size-xlarge	Export 10M tuples	2	200	4187.472	1019046484	
-result-size-xlarge	Export 10M tuples	3	200	4178.692	1019046484	
-strafter	STRAFTER string function	1	200	136.039	19	
-strafter	STRAFTER string function	2	200	135.566	19	
-strafter	STRAFTER string function	3	200	135.960	19	
-strbefore	STRBEFORE string function	1	200	125.682	18	
-strbefore	STRBEFORE string function	2	200	124.028	18	
-strbefore	STRBEFORE string function	3	200	124.132	18	
-strends	STRENDS string function	1	200	103.469	13	
-strends	STRENDS string function	2	200	103.400	13	
-strends	STRENDS string function	3	200	103.334	13	
-strlen	String length for large string predicate	1	200	111.908	20	
-strlen	String length for large string predicate	2	200	111.085	20	
-strlen	String length for large string predicate	3	200	112.202	20	
-strstarts	STRSTARTS string function	1	200	30.956	9	
-strstarts	STRSTARTS string function	2	200	27.175	9	
-strstarts	STRSTARTS string function	3	200	26.181	9	
-transitive-path-large-join-and-plus	Transitive path with a large join and plus	1	200	0.506	8	
-transitive-path-large-join-and-plus	Transitive path with a large join and plus	2	200	0.659	8	
-transitive-path-large-join-and-plus	Transitive path with a large join and plus	3	200	0.574	8	
-transitive-path-plus-fixed-subject	Transitive path with plus and a fixed subject	1	200	0.572	8	
-transitive-path-plus-fixed-subject	Transitive path with plus and a fixed subject	2	200	0.588	8	
-transitive-path-plus-fixed-subject	Transitive path with plus and a fixed subject	3	200	0.841	8	
-transitive-path-plus	Transitive path with plus	1	200	0.811	8	
-transitive-path-plus	Transitive path with plus	2	200	0.663	8	
-transitive-path-plus	Transitive path with plus	3	200	0.559	8	
-transitive-path-small-join-and-plus	Transitive path with a small join and plus	1	200	0.501	8	
-transitive-path-small-join-and-plus	Transitive path with a small join and plus	2	200	0.727	8	
-transitive-path-small-join-and-plus	Transitive path with a small join and plus	3	200	0.506	8	
-union-constraint-filter-restrictive	UNION of two large predicates, constraint by restrictive FILTER	1	200	1252.490	8	
-union-constraint-filter-restrictive	UNION of two large predicates, constraint by restrictive FILTER	2	200	1203.894	8	
-union-constraint-filter-restrictive	UNION of two large predicates, constraint by restrictive FILTER	3	200	1260.940	8	
-union-constraint-from-star	UNION of two large predicates, constrained by a large predicate known to have join partners	1	200	108.373	15	
-union-constraint-from-star	UNION of two large predicates, constrained by a large predicate known to have join partners	2	200	108.495	15	
-union-constraint-from-star	UNION of two large predicates, constrained by a large predicate known to have join partners	3	200	106.784	15	
-union-constraint-large-join	UNION of two large predicates, constrained by a join with a large result	1	200	173.564	16	
-union-constraint-large-join	UNION of two large predicates, constrained by a join with a large result	2	200	173.185	16	
-union-constraint-large-join	UNION of two large predicates, constrained by a join with a large result	3	200	177.101	16	
-union-constraint-small-join	UNION of two large predicates, constrained by a join with a small result	1	200	15.578	14	
-union-constraint-small-join	UNION of two large predicates, constrained by a join with a small result	2	200	16.771	14	
-union-constraint-small-join	UNION of two large predicates, constrained by a join with a small result	3	200	15.771	14	
-union-no-constraint	UNION of two large predicates, no constraint	1	200	0.605	16	
-union-no-constraint	UNION of two large predicates, no constraint	2	200	0.897	16	
-union-no-constraint	UNION of two large predicates, no constraint	3	200	0.660	16	
+date-day	DAY function	1	200	1.477	6	
+date-day	DAY function	2	200	0.760	6	
+date-day	DAY function	3	200	0.919	6	
+date-month	MONTH function	1	200	0.686	6	
+date-month	MONTH function	2	200	1.038	6	
+date-month	MONTH function	3	200	0.759	6	
+date-year	YEAR function	1	200	35.645	16	
+date-year	YEAR function	2	200	35.721	16	
+date-year	YEAR function	3	200	35.531	16	
+distinct-count-object-high-multiplicity	COUNT DISTINCT, for object with high multiplicity	1	200	0.548	9	
+distinct-count-object-high-multiplicity	COUNT DISTINCT, for object with high multiplicity	2	200	0.758	9	
+distinct-count-object-high-multiplicity	COUNT DISTINCT, for object with high multiplicity	3	200	0.731	9	
+distinct-count-object-low-multiplicity	COUNT DISTINCT, for object with low multiplicity	1	200	0.696	15	
+distinct-count-object-low-multiplicity	COUNT DISTINCT, for object with low multiplicity	2	200	1.089	15	
+distinct-count-object-low-multiplicity	COUNT DISTINCT, for object with low multiplicity	3	200	0.825	15	
+distinct-count-object-wrong-sort-order	COUNT DISTINCT, for object but not sorted by object	1	200	798.995	8	
+distinct-count-object-wrong-sort-order	COUNT DISTINCT, for object but not sorted by object	2	200	794.198	8	
+distinct-count-object-wrong-sort-order	COUNT DISTINCT, for object but not sorted by object	3	200	862.427	8	
+exists-join-2-large-large-with-large-result	EXISTS JOIN of two large predicates with a reasonably large join result	1	200	19.532	15	
+exists-join-2-large-large-with-large-result	EXISTS JOIN of two large predicates with a reasonably large join result	2	200	20.321	15	
+exists-join-2-large-large-with-large-result	EXISTS JOIN of two large predicates with a reasonably large join result	3	200	20.329	15	
+exists-join-2-large-large-with-small-join-result-1	EXISTS JOIN of two large predicates with a small join result	1	200	23.369	11	
+exists-join-2-large-large-with-small-join-result-1	EXISTS JOIN of two large predicates with a small join result	2	200	23.342	11	
+exists-join-2-large-large-with-small-join-result-1	EXISTS JOIN of two large predicates with a small join result	3	200	23.188	11	
+exists-join-2-large-large-with-small-join-result-2	EXISTS JOIN of two large predicates with a small join result	1	200	23.669	11	
+exists-join-2-large-large-with-small-join-result-2	EXISTS JOIN of two large predicates with a small join result	2	200	23.890	11	
+exists-join-2-large-large-with-small-join-result-2	EXISTS JOIN of two large predicates with a small join result	3	200	23.915	11	
+exists-join-3-chain-1	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	1	200	225.849	15	
+exists-join-3-chain-1	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	2	200	225.529	15	
+exists-join-3-chain-1	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	3	200	226.325	15	
+exists-join-3-chain-2	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	1	200	2693.739	15	
+exists-join-3-chain-2	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	2	200	2731.536	15	
+exists-join-3-chain-2	EXISTS JOIN chain of three large predicates with the largest sum of join sizes	3	200	2723.806	15	
+exists-join-3-star-1	EXISTS JOIN star of three large predicates with the largest sum of join sizes	1	200	1330.528	15	
+exists-join-3-star-1	EXISTS JOIN star of three large predicates with the largest sum of join sizes	2	200	1307.355	15	
+exists-join-3-star-1	EXISTS JOIN star of three large predicates with the largest sum of join sizes	3	200	1326.438	15	
+exists-join-3-star-2	EXISTS JOIN star of three large predicates with the largest sum of join sizes	1	200	117.055	15	
+exists-join-3-star-2	EXISTS JOIN star of three large predicates with the largest sum of join sizes	2	200	89.288	15	
+exists-join-3-star-2	EXISTS JOIN star of three large predicates with the largest sum of join sizes	3	200	86.962	15	
+exists-join-large-large	EXISTS JOIN of two large predicates	1	200	106.691	15	
+exists-join-large-large	EXISTS JOIN of two large predicates	2	200	105.563	15	
+exists-join-large-large	EXISTS JOIN of two large predicates	3	200	106.624	15	
+exists-join-large-small	EXISTS JOIN of a large and a small predicate	1	200	0.833	11	
+exists-join-large-small	EXISTS JOIN of a large and a small predicate	2	200	0.712	11	
+exists-join-large-small	EXISTS JOIN of a large and a small predicate	3	200	0.881	11	
+exists-join-small-large	EXISTS JOIN of a small and a large predicate	1	200	0.516	11	
+exists-join-small-large	EXISTS JOIN of a small and a large predicate	2	200	0.854	11	
+exists-join-small-large	EXISTS JOIN of a small and a large predicate	3	200	0.779	11	
+filter-few-results	FILTER that filters out most rows and has few results	1	200	144.992	8	
+filter-few-results	FILTER that filters out most rows and has few results	2	200	144.625	8	
+filter-few-results	FILTER that filters out most rows and has few results	3	200	145.077	8	
+filter-language-en	FILTER on string predicate for only English literals	1	200	0.666	8	
+filter-language-en	FILTER on string predicate for only English literals	2	200	1.063	8	
+filter-language-en	FILTER on string predicate for only English literals	3	200	0.969	8	
+filter-many-results	FILTER that filters out few rows and has many results	1	200	156.249	16	
+filter-many-results	FILTER that filters out few rows and has many results	2	200	142.881	16	
+filter-many-results	FILTER that filters out few rows and has many results	3	200	142.904	16	
+group-by-complex-aggregate	GROUP BY with COUNT and MIN and MAX and SAMPLE	1	200	418.160	1453	
+group-by-complex-aggregate	GROUP BY with COUNT and MIN and MAX and SAMPLE	2	200	408.305	1453	
+group-by-complex-aggregate	GROUP BY with COUNT and MIN and MAX and SAMPLE	3	200	469.249	1453	
+group-by-count-object-high-multiplicity	GROUP BY with COUNT, for object with high multiplicity	1	200	0.673	507	
+group-by-count-object-high-multiplicity	GROUP BY with COUNT, for object with high multiplicity	2	200	0.763	507	
+group-by-count-object-high-multiplicity	GROUP BY with COUNT, for object with high multiplicity	3	200	0.567	507	
+group-by-count-object-low-multiplicity	GROUP BY with COUNT, for object with low multiplicity	1	200	112.989	633	
+group-by-count-object-low-multiplicity	GROUP BY with COUNT, for object with low multiplicity	2	200	112.500	633	
+group-by-count-object-low-multiplicity	GROUP BY with COUNT, for object with low multiplicity	3	200	112.714	633	
+group-by-count-object-wrong-sort-order	GROUP BY with COUNT, for object but not sorted by object	1	200	404.431	441	
+group-by-count-object-wrong-sort-order	GROUP BY with COUNT, for object but not sorted by object	2	200	413.858	441	
+group-by-count-object-wrong-sort-order	GROUP BY with COUNT, for object but not sorted by object	3	200	400.748	441	
+group-by-implicit-numeric-avg	Implicit GROUP BY with AVG on numeric predicate	1	200	0.605	40	
+group-by-implicit-numeric-avg	Implicit GROUP BY with AVG on numeric predicate	2	200	0.930	40	
+group-by-implicit-numeric-avg	Implicit GROUP BY with AVG on numeric predicate	3	200	0.728	40	
+group-by-implicit-numeric-baseline	Implicit GROUP BY with COUNT on numeric predicate as baseline	1	200	0.462	14	
+group-by-implicit-numeric-baseline	Implicit GROUP BY with COUNT on numeric predicate as baseline	2	200	0.737	14	
+group-by-implicit-numeric-baseline	Implicit GROUP BY with COUNT on numeric predicate as baseline	3	200	0.658	14	
+group-by-implicit-numeric-max	Implicit GROUP BY with MAX on numeric predicate	1	200	0.492	8	
+group-by-implicit-numeric-max	Implicit GROUP BY with MAX on numeric predicate	2	200	0.820	8	
+group-by-implicit-numeric-max	Implicit GROUP BY with MAX on numeric predicate	3	200	0.573	8	
+group-by-implicit-numeric-min	Implicit GROUP BY with MIN on numeric predicate	1	200	0.469	6	
+group-by-implicit-numeric-min	Implicit GROUP BY with MIN on numeric predicate	2	200	0.588	6	
+group-by-implicit-numeric-min	Implicit GROUP BY with MIN on numeric predicate	3	200	0.868	6	
+group-by-implicit-numeric-sum	Implicit GROUP BY with SUM on numeric predicate	1	200	0.549	13	
+group-by-implicit-numeric-sum	Implicit GROUP BY with SUM on numeric predicate	2	200	0.780	13	
+group-by-implicit-numeric-sum	Implicit GROUP BY with SUM on numeric predicate	3	200	0.664	13	
+group-by-implicit-string-baseline	Implicit GROUP BY with COUNT on string predicate as baseline	1	200	0.570	15	
+group-by-implicit-string-baseline	Implicit GROUP BY with COUNT on string predicate as baseline	2	200	0.814	15	
+group-by-implicit-string-baseline	Implicit GROUP BY with COUNT on string predicate as baseline	3	200	0.665	15	
+group-by-implicit-string-max	Implicit GROUP BY with MAX on string predicate	1	200	0.891	29	
+group-by-implicit-string-max	Implicit GROUP BY with MAX on string predicate	2	200	0.821	29	
+group-by-implicit-string-max	Implicit GROUP BY with MAX on string predicate	3	200	0.734	29	
+group-by-implicit-string-min	Implicit GROUP BY with MIN on string predicate	1	200	0.554	31	
+group-by-implicit-string-min	Implicit GROUP BY with MIN on string predicate	2	200	0.885	31	
+group-by-implicit-string-min	Implicit GROUP BY with MIN on string predicate	3	200	0.677	31	
+group-by-string-groupconcat	GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity	1	200	51.255	14	
+group-by-string-groupconcat	GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity	2	200	51.428	14	
+group-by-string-groupconcat	GROUP BY with GROUP_CONCAT on string predicate with high subject multiplicity	3	200	50.513	14	
+join-2-large-large-with-large-result	JOIN of two large predicates with a reasonably large result	1	200	20.870	16	
+join-2-large-large-with-large-result	JOIN of two large predicates with a reasonably large result	2	200	21.348	16	
+join-2-large-large-with-large-result	JOIN of two large predicates with a reasonably large result	3	200	21.167	16	
+join-2-large-large-with-small-result	JOIN of two large predicates with a small result	1	200	36.462	11	
+join-2-large-large-with-small-result	JOIN of two large predicates with a small result	2	200	35.293	11	
+join-2-large-large-with-small-result	JOIN of two large predicates with a small result	3	200	35.602	11	
+join-2-large-large	JOIN of two large predicates	1	200	0.586	15	
+join-2-large-large	JOIN of two large predicates	2	200	0.822	15	
+join-2-large-large	JOIN of two large predicates	3	200	0.803	15	
+join-2-large-small	JOIN of a large and a small predicate	1	200	0.589	11	
+join-2-large-small	JOIN of a large and a small predicate	2	200	0.829	11	
+join-2-large-small	JOIN of a large and a small predicate	3	200	0.841	11	
+join-2-largest-result	JOIN of two predicates with the largest possible result	1	200	20.876	16	
+join-2-largest-result	JOIN of two predicates with the largest possible result	2	200	21.261	16	
+join-2-largest-result	JOIN of two predicates with the largest possible result	3	200	21.184	16	
+join-2-small-large	JOIN of a small and a large predicate	1	200	0.525	11	
+join-2-small-large	JOIN of a small and a large predicate	2	200	0.871	11	
+join-2-small-large	JOIN of a small and a large predicate	3	200	0.546	11	
+join-3-chain-largest-sum-of-join-sizes	JOIN chain of three large predicates with the largest sum of join sizes	1	200	225.727	16	
+join-3-chain-largest-sum-of-join-sizes	JOIN chain of three large predicates with the largest sum of join sizes	2	200	226.192	16	
+join-3-chain-largest-sum-of-join-sizes	JOIN chain of three large predicates with the largest sum of join sizes	3	200	225.732	16	
+join-3-star-largest-sum-of-join-sizes	JOIN star of three large predicates with the largest sum of join sizes	1	200	95.918	15	
+join-3-star-largest-sum-of-join-sizes	JOIN star of three large predicates with the largest sum of join sizes	2	200	96.981	15	
+join-3-star-largest-sum-of-join-sizes	JOIN star of three large predicates with the largest sum of join sizes	3	200	97.784	15	
+join-xlarge-chain-on-small-predicates	JOIN chain of many small predicates	1	200	0.888	8	
+join-xlarge-chain-on-small-predicates	JOIN chain of many small predicates	2	200	1.203	8	
+join-xlarge-chain-on-small-predicates	JOIN chain of many small predicates	3	200	0.780	8	
+join-xlarge-star-on-small-predicates	JOIN star of many small predicates	1	200	0.915	8	
+join-xlarge-star-on-small-predicates	JOIN star of many small predicates	2	200	1.049	8	
+join-xlarge-star-on-small-predicates	JOIN star of many small predicates	3	200	0.971	8	
+minus-join-2-large-large-with-large-result	MINUS JOIN of two large predicates with a reasonably large join result	1	200	19.155	8	
+minus-join-2-large-large-with-large-result	MINUS JOIN of two large predicates with a reasonably large join result	2	200	19.271	8	
+minus-join-2-large-large-with-large-result	MINUS JOIN of two large predicates with a reasonably large join result	3	200	18.737	8	
+minus-join-2-large-large-with-small-join-result-1	MINUS JOIN of two large predicates with a small join result	1	200	25.348	14	
+minus-join-2-large-large-with-small-join-result-1	MINUS JOIN of two large predicates with a small join result	2	200	25.298	14	
+minus-join-2-large-large-with-small-join-result-1	MINUS JOIN of two large predicates with a small join result	3	200	25.332	14	
+minus-join-2-large-large-with-small-join-result-2	MINUS JOIN of two large predicates with a small join result	1	200	23.702	14	
+minus-join-2-large-large-with-small-join-result-2	MINUS JOIN of two large predicates with a small join result	2	200	23.696	14	
+minus-join-2-large-large-with-small-join-result-2	MINUS JOIN of two large predicates with a small join result	3	200	23.894	14	
+minus-join-3-chain-1	MINUS JOIN chain of three large predicates with the largest sum of join sizes	1	200	216.723	8	
+minus-join-3-chain-1	MINUS JOIN chain of three large predicates with the largest sum of join sizes	2	200	216.824	8	
+minus-join-3-chain-1	MINUS JOIN chain of three large predicates with the largest sum of join sizes	3	200	216.528	8	
+minus-join-3-chain-2	MINUS JOIN chain of three large predicates with the largest sum of join sizes	1	200	2747.990	8	
+minus-join-3-chain-2	MINUS JOIN chain of three large predicates with the largest sum of join sizes	2	200	2746.823	8	
+minus-join-3-chain-2	MINUS JOIN chain of three large predicates with the largest sum of join sizes	3	200	2746.999	8	
+minus-join-3-star-1	MINUS JOIN star of three large predicates with the largest sum of join sizes	1	200	1293.971	8	
+minus-join-3-star-1	MINUS JOIN star of three large predicates with the largest sum of join sizes	2	200	1300.213	8	
+minus-join-3-star-1	MINUS JOIN star of three large predicates with the largest sum of join sizes	3	200	1299.741	8	
+minus-join-3-star-2	MINUS JOIN star of three large predicates with the largest sum of join sizes	1	200	85.857	8	
+minus-join-3-star-2	MINUS JOIN star of three large predicates with the largest sum of join sizes	2	200	86.019	8	
+minus-join-3-star-2	MINUS JOIN star of three large predicates with the largest sum of join sizes	3	200	89.115	8	
+minus-join-large-large	MINUS JOIN of two large predicates	1	200	103.697	16	
+minus-join-large-large	MINUS JOIN of two large predicates	2	200	107.299	16	
+minus-join-large-large	MINUS JOIN of two large predicates	3	200	107.585	16	
+minus-join-large-small	MINUS JOIN of a large and a small predicate	1	200	0.594	16	
+minus-join-large-small	MINUS JOIN of a large and a small predicate	2	200	0.928	16	
+minus-join-large-small	MINUS JOIN of a large and a small predicate	3	200	0.892	16	
+minus-join-small-large	MINUS JOIN of a small and a large predicate	1	200	0.645	8	
+minus-join-small-large	MINUS JOIN of a small and a large predicate	2	200	0.780	8	
+minus-join-small-large	MINUS JOIN of a small and a large predicate	3	200	0.738	8	
+multicolumn-join-large	Multicolumn JOIN large	1	200	1088.889	15	
+multicolumn-join-large	Multicolumn JOIN large	2	200	1088.331	15	
+multicolumn-join-large	Multicolumn JOIN large	3	200	1088.888	15	
+multicolumn-join-small	Multicolumn JOIN small	1	200	0.602	8	
+multicolumn-join-small	Multicolumn JOIN small	2	200	0.898	8	
+multicolumn-join-small	Multicolumn JOIN small	3	200	0.712	8	
+number-of-blank-nodes	Total number of blank nodes	1	200	1.879	16	
+number-of-blank-nodes	Total number of blank nodes	2	200	2.687	16	
+number-of-blank-nodes	Total number of blank nodes	3	200	2.233	16	
+number-of-literals	Total number of literals	1	200	0.467	16	
+number-of-literals	Total number of literals	2	200	0.706	16	
+number-of-literals	Total number of literals	3	200	0.560	16	
+number-of-objects	Total number of distinct objects	1	200	1.316	16	
+number-of-objects	Total number of distinct objects	2	200	1.153	16	
+number-of-objects	Total number of distinct objects	3	200	1.028	16	
+number-of-predicates	Total number of distinct predicates	1	200	0.640	9	
+number-of-predicates	Total number of distinct predicates	2	200	0.756	9	
+number-of-predicates	Total number of distinct predicates	3	200	0.626	9	
+number-of-subjects	Total number of distinct subjects	1	200	1.209	15	
+number-of-subjects	Total number of distinct subjects	2	200	0.972	15	
+number-of-subjects	Total number of distinct subjects	3	200	0.827	15	
+number-of-triples	Total number of triples	1	200	0.533	16	
+number-of-triples	Total number of triples	2	200	0.735	16	
+number-of-triples	Total number of triples	3	200	0.568	16	
+numeric-abs	ABS function	1	200	11.000	13	
+numeric-abs	ABS function	2	200	10.931	13	
+numeric-abs	ABS function	3	200	11.561	13	
+numeric-add	Addition	1	200	0.619	13	
+numeric-add	Addition	2	200	0.965	13	
+numeric-add	Addition	3	200	0.700	13	
+numeric-baseline	Baseline for numeric queries	1	200	0.557	13	
+numeric-baseline	Baseline for numeric queries	2	200	0.679	13	
+numeric-baseline	Baseline for numeric queries	3	200	0.650	13	
+numeric-ceil	CEIL function	1	200	0.507	13	
+numeric-ceil	CEIL function	2	200	0.744	13	
+numeric-ceil	CEIL function	3	200	0.582	13	
+numeric-filter-bin-search-fifty-fifty	Numeric FILTER that filters out 50 percent of the values	1	200	0.681	14	
+numeric-filter-bin-search-fifty-fifty	Numeric FILTER that filters out 50 percent of the values	2	200	0.964	14	
+numeric-filter-bin-search-fifty-fifty	Numeric FILTER that filters out 50 percent of the values	3	200	0.735	14	
+numeric-filter-bin-search-ninetyfive-five	Numeric FILTER that filters out 95 percent of the values	1	200	0.634	13	
+numeric-filter-bin-search-ninetyfive-five	Numeric FILTER that filters out 95 percent of the values	2	200	0.913	13	
+numeric-filter-bin-search-ninetyfive-five	Numeric FILTER that filters out 95 percent of the values	3	200	0.801	13	
+numeric-filter-bin-search-seventy-thirty	Numeric FILTER that filters out 70 percent of the values	1	200	0.619	14	
+numeric-filter-bin-search-seventy-thirty	Numeric FILTER that filters out 70 percent of the values	2	200	0.658	14	
+numeric-filter-bin-search-seventy-thirty	Numeric FILTER that filters out 70 percent of the values	3	200	0.942	14	
+numeric-floor	FLOOR function	1	200	0.557	13	
+numeric-floor	FLOOR function	2	200	0.835	13	
+numeric-floor	FLOOR function	3	200	0.697	13	
+numeric-greater	Greater than	1	200	0.786	12	
+numeric-greater	Greater than	2	200	0.982	12	
+numeric-greater	Greater than	3	200	0.854	12	
+numeric-round	ROUND function	1	200	0.807	13	
+numeric-round	ROUND function	2	200	0.629	13	
+numeric-round	ROUND function	3	200	0.586	13	
+optional-join-2-large-large-with-large-result	OPTIONAL JOIN of two large predicates with a reasonably large join result	1	200	23.552	16	
+optional-join-2-large-large-with-large-result	OPTIONAL JOIN of two large predicates with a reasonably large join result	2	200	22.691	16	
+optional-join-2-large-large-with-large-result	OPTIONAL JOIN of two large predicates with a reasonably large join result	3	200	22.828	16	
+optional-join-2-large-large-with-small-join-result-1	OPTIONAL JOIN of two large predicates with a small join result	1	200	35.158	14	
+optional-join-2-large-large-with-small-join-result-1	OPTIONAL JOIN of two large predicates with a small join result	2	200	35.290	14	
+optional-join-2-large-large-with-small-join-result-1	OPTIONAL JOIN of two large predicates with a small join result	3	200	35.233	14	
+optional-join-2-large-large-with-small-join-result-2	OPTIONAL JOIN of two large predicates with a small join result	1	200	29.347	14	
+optional-join-2-large-large-with-small-join-result-2	OPTIONAL JOIN of two large predicates with a small join result	2	200	29.466	14	
+optional-join-2-large-large-with-small-join-result-2	OPTIONAL JOIN of two large predicates with a small join result	3	200	29.309	14	
+optional-join-3-chain-1	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	1	200	227.483	16	
+optional-join-3-chain-1	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	2	200	227.666	16	
+optional-join-3-chain-1	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	3	200	227.971	16	
+optional-join-3-chain-2	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	1	200	826.243	16	
+optional-join-3-chain-2	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	2	200	831.249	16	
+optional-join-3-chain-2	OPTIONAL JOIN chain of three large predicates with the largest sum of join sizes	3	200	827.797	16	
+optional-join-3-star-1	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	1	200	116.558	15	
+optional-join-3-star-1	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	2	200	116.869	15	
+optional-join-3-star-1	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	3	200	111.803	15	
+optional-join-3-star-2	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	1	200	231.885	15	
+optional-join-3-star-2	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	2	200	231.582	15	
+optional-join-3-star-2	OPTIONAL JOIN star of three large predicates with the largest sum of join sizes	3	200	231.515	15	
+optional-join-large-large	OPTIONAL JOIN of two large predicates	1	200	127.745	16	
+optional-join-large-large	OPTIONAL JOIN of two large predicates	2	200	130.133	16	
+optional-join-large-large	OPTIONAL JOIN of two large predicates	3	200	127.523	16	
+optional-join-large-small	OPTIONAL JOIN of a large and a small predicate	1	200	0.774	16	
+optional-join-large-small	OPTIONAL JOIN of a large and a small predicate	2	200	0.989	16	
+optional-join-large-small	OPTIONAL JOIN of a large and a small predicate	3	200	0.791	16	
+optional-join-small-large	OPTIONAL JOIN of a small and a large predicate	1	200	0.764	11	
+optional-join-small-large	OPTIONAL JOIN of a small and a large predicate	2	200	0.755	11	
+optional-join-small-large	OPTIONAL JOIN of a small and a large predicate	3	200	0.585	11	
+regex-3-contains	CONTAINS filter with fixed string of length 3	1	200	116.611	13	
+regex-3-contains	CONTAINS filter with fixed string of length 3	2	200	116.520	13	
+regex-3-contains	CONTAINS filter with fixed string of length 3	3	200	116.747	13	
+regex-3-fixed	REGEX filter with fixed string of length 3	1	200	464.925	13	
+regex-3-fixed	REGEX filter with fixed string of length 3	2	200	467.677	13	
+regex-3-fixed	REGEX filter with fixed string of length 3	3	200	477.379	13	
+regex-3	REGEX filter with expression of length 3	1	200	592.705	13	
+regex-3	REGEX filter with expression of length 3	2	200	591.300	13	
+regex-3	REGEX filter with expression of length 3	3	200	586.702	13	
+regex-prefix-1	REGEX filter with prefix of length 1	1	200	29.454	13	
+regex-prefix-1	REGEX filter with prefix of length 1	2	200	27.574	13	
+regex-prefix-1	REGEX filter with prefix of length 1	3	200	27.680	13	
+regex-prefix-2	REGEX filter with prefix of length 2	1	200	10.383	12	
+regex-prefix-2	REGEX filter with prefix of length 2	2	200	8.716	12	
+regex-prefix-2	REGEX filter with prefix of length 2	3	200	8.575	12	
+regex-prefix-3	REGEX filter with prefix of length 3	1	200	3.931	11	
+regex-prefix-3	REGEX filter with prefix of length 3	2	200	5.303	11	
+regex-prefix-3	REGEX filter with prefix of length 3	3	200	3.568	11	
+result-size-large	Export 1M tuples	1	200	431.425	101913412	
+result-size-large	Export 1M tuples	2	200	479.346	101913412	
+result-size-large	Export 1M tuples	3	200	438.538	101913412	
+result-size-medium	Export 100K tuples	1	200	42.459	10189684	
+result-size-medium	Export 100K tuples	2	200	41.785	10189684	
+result-size-medium	Export 100K tuples	3	200	43.388	10189684	
+result-size-small	Export 1000 tuples	1	200	3.423	101876	
+result-size-small	Export 1000 tuples	2	200	3.691	101876	
+result-size-small	Export 1000 tuples	3	200	3.225	101876	
+result-size-tiny	Export 10 tuples	1	200	3.933	1016	
+result-size-tiny	Export 10 tuples	2	200	6.716	1016	
+result-size-tiny	Export 10 tuples	3	200	2.715	1016	
+result-size-xlarge	Export 10M tuples	1	200	4340.920	1019046484	
+result-size-xlarge	Export 10M tuples	2	200	4838.570	1019046484	
+result-size-xlarge	Export 10M tuples	3	200	4530.945	1019046484	
+strafter	STRAFTER string function	1	200	133.872	19	
+strafter	STRAFTER string function	2	200	134.123	19	
+strafter	STRAFTER string function	3	200	135.635	19	
+strbefore	STRBEFORE string function	1	200	123.089	18	
+strbefore	STRBEFORE string function	2	200	122.795	18	
+strbefore	STRBEFORE string function	3	200	122.710	18	
+strends	STRENDS string function	1	200	104.424	13	
+strends	STRENDS string function	2	200	103.379	13	
+strends	STRENDS string function	3	200	103.344	13	
+strlen	String length for large string predicate	1	200	112.327	20	
+strlen	String length for large string predicate	2	200	111.566	20	
+strlen	String length for large string predicate	3	200	110.934	20	
+strstarts	STRSTARTS string function	1	200	19.203	9	
+strstarts	STRSTARTS string function	2	200	19.324	9	
+strstarts	STRSTARTS string function	3	200	18.900	9	
+transitive-path-large-join-and-plus	Transitive path with a large join and plus	1	200	0.624	8	
+transitive-path-large-join-and-plus	Transitive path with a large join and plus	2	200	0.771	8	
+transitive-path-large-join-and-plus	Transitive path with a large join and plus	3	200	0.670	8	
+transitive-path-plus-fixed-subject	Transitive path with plus and a fixed subject	1	200	0.408	8	
+transitive-path-plus-fixed-subject	Transitive path with plus and a fixed subject	2	200	0.723	8	
+transitive-path-plus-fixed-subject	Transitive path with plus and a fixed subject	3	200	0.595	8	
+transitive-path-plus	Transitive path with plus	1	200	0.479	8	
+transitive-path-plus	Transitive path with plus	2	200	0.698	8	
+transitive-path-plus	Transitive path with plus	3	200	0.557	8	
+transitive-path-small-join-and-plus	Transitive path with a small join and plus	1	200	0.482	8	
+transitive-path-small-join-and-plus	Transitive path with a small join and plus	2	200	0.764	8	
+transitive-path-small-join-and-plus	Transitive path with a small join and plus	3	200	0.607	8	
+union-constraint-filter-restrictive	UNION of two large predicates, constraint by restrictive FILTER	1	200	1272.630	8	
+union-constraint-filter-restrictive	UNION of two large predicates, constraint by restrictive FILTER	2	200	1278.220	8	
+union-constraint-filter-restrictive	UNION of two large predicates, constraint by restrictive FILTER	3	200	1267.226	8	
+union-constraint-from-star	UNION of two large predicates, constrained by a large predicate known to have join partners	1	200	110.350	15	
+union-constraint-from-star	UNION of two large predicates, constrained by a large predicate known to have join partners	2	200	109.643	15	
+union-constraint-from-star	UNION of two large predicates, constrained by a large predicate known to have join partners	3	200	109.722	15	
+union-constraint-large-join	UNION of two large predicates, constrained by a join with a large result	1	200	171.830	16	
+union-constraint-large-join	UNION of two large predicates, constrained by a join with a large result	2	200	176.052	16	
+union-constraint-large-join	UNION of two large predicates, constrained by a join with a large result	3	200	172.869	16	
+union-constraint-small-join	UNION of two large predicates, constrained by a join with a small result	1	200	16.265	14	
+union-constraint-small-join	UNION of two large predicates, constrained by a join with a small result	2	200	16.802	14	
+union-constraint-small-join	UNION of two large predicates, constrained by a join with a small result	3	200	15.929	14	
+union-no-constraint	UNION of two large predicates, no constraint	1	200	0.519	16	
+union-no-constraint	UNION of two large predicates, no constraint	2	200	0.801	16	
+union-no-constraint	UNION of two large predicates, no constraint	3	200	0.686	16	

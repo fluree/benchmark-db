@@ -1,8 +1,10 @@
 {
-  "version": "v4.2.7",
-  "features": "default (includes mimalloc)",
-  "profile": "dist (release: fat LTO, codegen-units=1, strip)",
-  "rustc": "1.97.0",
+  "version": "v5.0.1",
+  "release": "official fluree/db GitHub release v5.0.1",
+  "binary_version": "fluree 5.0.1",
+  "binary_sha256": "61c1691dd00ab08ef5971428bf36a039e481bce36bd65232f9fc4fe1ed6d7b4b",
   "target": "x86_64-unknown-linux-gnu",
-  "build_command": "cargo build --locked --profile dist -p fluree-db-cli"
+  "archive": "fluree-db-cli-x86_64-unknown-linux-gnu.tar.xz",
+  "archive_sha256": "9457422c15ef1b5e4c000a93751b864cd81ebc67a1dcf334f05ac74a2939cbf9",
+  "archive_url": "https://github.com/fluree/db/releases/download/v5.0.1/fluree-db-cli-x86_64-unknown-linux-gnu.tar.xz"
 }

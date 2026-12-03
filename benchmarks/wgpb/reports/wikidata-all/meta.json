@@ -1,5 +1,5 @@
 {
-  "status": "Measured November 14, 2026: Fluree v4.2.7, 850/850 queries completed, no errors or timeouts.",
+  "status": "Measured December 3, 2026: Fluree v5.0.1, 850/850 queries completed, no errors or timeouts.",
   "benchmark": {
     "name": "Wikidata Graph Pattern Benchmark (WGPB)",
     "description": "850 basic graph pattern queries: 17 join shapes x 50 predicate instantiations. SELECT * ... LIMIT 1000 over Wikidata predicates; see the exact queries and archived hashes.",
@@ -31,10 +31,10 @@
   },
   "engine": {
     "name": "Fluree",
-    "version": "v4.2.7",
+    "version": "v5.0.1",
     "build_provenance": "evidence/build.json",
-    "import": "Retained database imported November 12, 2026 (5,379 verified shards, 21,580 s, peak import RSS 234 GiB); reused without reimport or rechunking.",
-    "ledger_size_bytes_at_import": 841586356521,
+    "import": "Retained database imported fresh from the 5,379 verified shards on December 2, 2026 (22,995 s, peak import RSS 236 GiB, default automatic import settings); reused without reimport or rechunking.",
+    "ledger_size_bytes_at_import": 768937765116,
     "server": "HTTP SPARQL endpoint on loopback, WARN logging, FLUREE_CACHE_MAX_MB=88311"
   },
   "hardware": {
@@ -42,7 +42,7 @@
     "cpu": "AMD EPYC 9R14, one thread per core",
     "vcpus": 32,
     "ram_gib": 256,
-    "disk": "3,000 GB gp3 (16,000 IOPS / 1,000 MiB/s)",
+    "disk": "4,000 GB gp3 (16,000 IOPS / 1,000 MiB/s)",
     "os": "Ubuntu 24.04"
   },
   "methodology": {
@@ -51,8 +51,8 @@
     "metric": "median",
     "timeout_s": 120,
     "accept": "text/tab-separated-values",
-    "notes": "Sequential queries in filename order; startup prime and TI3-40 JSON probe precede the suite. One warmup and three measured HTTP requests per query; curl time_total includes transfer. No cache clearing. One full-suite pass is reported; a second full pass on the same server confirmed it (geometric mean 15.12 ms). No concurrency or cold-cache claim.",
-    "measured_at": "2026-11-14",
+    "notes": "Sequential queries in filename order; startup prime and TI3-40 JSON probe precede the suite. One warmup and three measured HTTP requests per query; curl time_total includes transfer. No cache clearing. One full-suite pass is reported; a second full pass on the same server confirmed it (geometric mean 14.90 ms). No concurrency or cold-cache claim.",
+    "measured_at": "2026-12-03",
     "query_correction": "J4-38: LIMIT 1000 placed after the closing WHERE brace; triple patterns and predicates unchanged.",
     "result_size_unit": "response bytes"
   },
@@ -61,21 +61,22 @@
     "measured_requests": 2550,
     "timeouts": 0,
     "errors": 0,
-    "geo_mean_ms": 14.36420687050953,
-    "median_ms": 10.211500000000001,
-    "arith_mean_ms": 70.79186352941177,
-    "max_ms": 1849.628,
-    "slowest_query": "S3-05",
-    "under_100ms": 724,
-    "under_500ms": 816,
+    "geo_mean_ms": 13.934667559423835,
+    "median_ms": 9.907499999999999,
+    "arith_mean_ms": 81.46301411764706,
+    "max_ms": 12855.185,
+    "slowest_query": "S4-02",
+    "under_100ms": 722,
+    "under_500ms": 822,
     "under_1000ms": 844,
-    "peak_server_rss_gib": 154.2
+    "peak_server_rss_gib": 144.2
   },
   "evidence": {
     "archive": "evidence/artifacts.tar.gz",
     "archive_manifest": "evidence/archive-manifest.json",
     "ti3_validation": "evidence/ti3-validation.json",
     "answer_comparison": "evidence/answer-comparison.json",
-    "import_reconciliation": "evidence/import-reconciliation.json"
+    "import_reconciliation": "evidence/import-reconciliation.json",
+    "solution_validation": "evidence/solution-validation.json"
   }
 }

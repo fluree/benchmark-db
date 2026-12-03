@@ -1,0 +1,584 @@
+{
+  "S4-02": {
+    "rows": 1,
+    "query_seconds": 19.159,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P658> ?x2",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P495> ?x3",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x2 <http://www.wikidata.org/prop/direct/P2047> ?x4",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x3 <http://www.wikidata.org/prop/direct/P2884> ?x4",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S2-19": {
+    "rows": 1000,
+    "query_seconds": 0.505,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P1123> ?x2",
+        "subjects": 925,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P1122> ?x3",
+        "subjects": 925,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P1132> ?x2",
+        "subjects": 3,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P1339> ?x3",
+        "subjects": 3,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S3-34": {
+    "rows": 45,
+    "query_seconds": 0.149,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P205> ?x2",
+        "subjects": 44,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x2 <http://www.wikidata.org/prop/direct/P1343> ?x3",
+        "subjects": 21,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x3 <http://www.wikidata.org/prop/direct/P2635> ?x4",
+        "subjects": 8,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P4511> ?x4",
+        "subjects": 44,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S2-02": {
+    "rows": 30,
+    "query_seconds": 0.071,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P2154> ?x2",
+        "subjects": 3,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P1148> ?x3",
+        "subjects": 3,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P1113> ?x2",
+        "subjects": 30,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P2437> ?x3",
+        "subjects": 30,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S2-03": {
+    "rows": 36,
+    "query_seconds": 0.135,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P2547> ?x2",
+        "subjects": 14,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P4511> ?x3",
+        "subjects": 14,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P1314> ?x2",
+        "subjects": 33,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P2043> ?x3",
+        "subjects": 33,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S2-11": {
+    "rows": 1,
+    "query_seconds": 0.207,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ],
+      [
+        "literal",
+        null
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P2824> ?x2",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P2386> ?x3",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P3769> ?x2",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P2067> ?x3",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S2-13": {
+    "rows": 1,
+    "query_seconds": 0.039,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P4320> ?x2",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P1132> ?x3",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P180> ?x2",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P2049> ?x3",
+        "subjects": 1,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S2-24": {
+    "rows": 6,
+    "query_seconds": 0.693,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ],
+      [
+        "literal",
+        null
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P2755> ?x2",
+        "subjects": 6,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P2047> ?x3",
+        "subjects": 6,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P617> ?x2",
+        "subjects": 6,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P2043> ?x3",
+        "subjects": 6,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S2-25": {
+    "rows": 4,
+    "query_seconds": 0.144,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ],
+      [
+        "literal",
+        null
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P3598> ?x2",
+        "subjects": 4,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P2067> ?x3",
+        "subjects": 4,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P2685> ?x2",
+        "subjects": 4,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P2048> ?x3",
+        "subjects": 4,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S2-30": {
+    "rows": 13,
+    "query_seconds": 0.086,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ],
+      [
+        "literal",
+        null
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P1814> ?x2",
+        "subjects": 3,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P5205> ?x3",
+        "subjects": 3,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P296> ?x2",
+        "subjects": 13,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P1103> ?x3",
+        "subjects": 13,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S2-33": {
+    "rows": 25,
+    "query_seconds": 0.108,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#dateTime"
+      ],
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#decimal"
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P1410> ?x2",
+        "subjects": 19,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P576> ?x3",
+        "subjects": 19,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P1100> ?x2",
+        "subjects": 13,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P580> ?x3",
+        "subjects": 13,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S2-50": {
+    "rows": 1000,
+    "query_seconds": 0.597,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        "http://www.w3.org/2001/XMLSchema#dateTime"
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P1317> ?x2",
+        "subjects": 754,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P101> ?x3",
+        "subjects": 754,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P585> ?x2",
+        "subjects": 585,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x4 <http://www.wikidata.org/prop/direct/P1269> ?x3",
+        "subjects": 585,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "S3-13": {
+    "rows": 1000,
+    "query_seconds": 0.495,
+    "valid": true,
+    "literal_types": [],
+    "checks": [
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct/P702> ?x2",
+        "subjects": 996,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x2 <http://www.wikidata.org/prop/direct/P688> ?x3",
+        "subjects": 1000,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x3 <http://www.wikidata.org/prop/direct/P2888> ?x4",
+        "subjects": 996,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?x1 <http://www.wikidata.org/prop/direct-normalized/P352> ?x4",
+        "subjects": 996,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  },
+  "TI3-32": {
+    "rows": 1000,
+    "query_seconds": 0.03,
+    "valid": true,
+    "literal_types": [
+      [
+        "literal",
+        null
+      ]
+    ],
+    "checks": [
+      {
+        "pattern": "?y <http://www.wikidata.org/prop/direct/P1764> ?x",
+        "subjects": 991,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?z <http://www.wikidata.org/prop/direct/P4381> ?x",
+        "subjects": 974,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      },
+      {
+        "pattern": "?u <http://www.wikidata.org/prop/direct/P350> ?x",
+        "subjects": 982,
+        "nonuri_subjects": 0,
+        "missing": 0,
+        "first_missing": []
+      }
+    ]
+  }
+}

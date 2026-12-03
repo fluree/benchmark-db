@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce the published Fluree v4.2.8 DBLP-core run on a fresh Ubuntu 24.04 x86_64 host.
+# Reproduce the published Fluree v5.0.1 DBLP-core run on a fresh Ubuntu 24.04 x86_64 host.
 set -euo pipefail
 if [[ $# != 1 ]]; then
     echo "Usage: $0 /path/to/new-run" >&2
@@ -29,17 +29,17 @@ ulimit -n 1048576
 python3 - "$REPO_ROOT" <<'PY'
 import hashlib,json,sys
 from pathlib import Path
-r=Path(sys.argv[1]);manifest=r/'benchmarks/sparqloscope/reports/dblp-core/v428-release/harness-sha256.json'
+r=Path(sys.argv[1]);manifest=r/'benchmarks/sparqloscope/reports/dblp-core/v501-release/harness-sha256.json'
 for name,expected in json.loads(manifest.read_text()).items():
     assert hashlib.sha256((r/name).read_bytes()).hexdigest()==expected, f'Harness differs: {name}'
 print('Harness hashes verified')
 PY
 curl --proto '=https' --tlsv1.2 -fLsS --retry 3 \
-    https://github.com/fluree/db/releases/download/v4.2.8/fluree-db-cli-installer.sh \
+    https://github.com/fluree/db/releases/download/v5.0.1/fluree-db-cli-installer.sh \
     -o "$RUN_DIR/installer.sh"
-printf '%s  %s\n' f27d45c883011bc5f3779264dc591f366c44eb0cf65590e4462fb9bdd0e96406 "$RUN_DIR/installer.sh" | sha256sum -c -
+printf '%s  %s\n' 7e8667c3e334d5d6d12dfa91b056056c6e873f069754dc5aef84dc2e99a1726c "$RUN_DIR/installer.sh" | sha256sum -c -
 FLUREE_DB_CLI_INSTALL_DIR="$RUN_DIR/bin" FLUREE_DB_CLI_NO_MODIFY_PATH=1 sh "$RUN_DIR/installer.sh"
-printf '%s  %s\n' 0fc24a51eb164e50d194b3d304f8bd0fe41e6971007459e504c479b25c7562be "$RUN_DIR/bin/fluree" | sha256sum -c -
+printf '%s  %s\n' 61c1691dd00ab08ef5971428bf36a039e481bce36bd65232f9fc4fe1ed6d7b4b "$RUN_DIR/bin/fluree" | sha256sum -c -
 "$RUN_DIR/bin/fluree" --version
 curl --proto '=https' --tlsv1.2 -fLsS --retry 3 \
     https://drops.dagstuhl.de/storage/artifacts/dblp/rdf/2026/dblp-2026-06-01.nt.gz \

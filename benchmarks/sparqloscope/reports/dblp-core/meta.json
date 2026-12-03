@@ -1,5 +1,5 @@
 {
-  "status": "Fluree v4.2.8: 105/105 queries, 16.1 ms geometric mean; QLever 202.4 ms and Virtuoso 299.7 ms. Native engines on matching m7a.4xlarge hardware, using the same DBLP snapshot and 105 queries.",
+  "status": "Fluree v5.0.1: 105/105 queries, 11.7 ms geometric mean; QLever 202.4 ms and Virtuoso 299.7 ms. Native engines on matching m7a.4xlarge hardware, using the same DBLP snapshot and 105 queries.",
   "dataset": {
     "name": "DBLP-core (bibliography only)",
     "description": "Standard DBLP RDF bibliography, no OpenCitations citations \u2014 DROPS monthly archive 2026-06-01",
@@ -34,16 +34,16 @@
   "engines": {
     "fluree": {
       "label": "Fluree",
-      "version": "v4.2.8",
-      "config": "x86_64 Linux build (`fluree --version` = `fluree 4.2.8`). Queries run on the retained ledger from the 2026-11-12 native import of the same store (not re-imported; COUNT(*) re-checked = 561,477,456). Before the sweep the ledger was read into the page cache and a fresh server was started. Default auto cache and Sync durability. Local HTTP TSV; no result cache.",
+      "version": "v5.0.1",
+      "config": "x86_64 Linux release build (`fluree --version` = `fluree 5.0.1`). Queries run on a ledger freshly imported on the same host immediately before the sweep (COUNT(*) re-checked = 561,477,456). Before the sweep the ledger was read into the page cache and a fresh server was started. Default auto cache and Sync durability. Local HTTP TSV; no result cache. Root volume 350 GB gp3 (6,000 IOPS / 500 MB/s).",
       "import": {
-        "time": "764 s",
-        "throughput": "0.735 M tr/s",
-        "peak_ram": "not recorded for this run",
-        "index_size": "29.69 GB ledger directory",
-        "notes": "From the 2026-11-12 native import of this store; the 2026-11-19 query run reused that ledger and did not re-import. fluree create dblp --from dblp.nt; 561,477,456 distinct statements; 29,689,795,723-byte ledger directory. Wall time of the import command as timed by the reproduce script (whole seconds), including import completion and statistics; single import measurement."
+        "time": "833 s",
+        "throughput": "0.674 M tr/s",
+        "peak_ram": "57.7 GB",
+        "index_size": "24.66 GB ledger storage",
+        "notes": "Fresh native import for this run on 2026-12-03: fluree create dblp --from dblp.nt, automatic settings (50,332 MB memory budget, parallelism 13, 768 MB chunks); 561,477,456 distinct statements; 24,655,741,014-byte ledger storage directory (78,345 files). Wall time of the import command (whole seconds), including import completion and statistics; single import measurement. Peak RAM is the import process's maximum resident set size (/usr/bin/time -v)."
       },
-      "measured_at": "2026-11-19"
+      "measured_at": "2026-12-03"
     },
     "qlever": {
       "label": "QLever",
@@ -131,17 +131,17 @@
     }
   },
   "caveats": [
-    "Fluree measured 2026-11-19 (on the ledger imported 2026-11-12); other engines measured 2026-06-11. Dedicated hosts of the same instance class, not the same physical host. Absolute timings can vary between hosts.",
+    "Fluree measured 2026-12-03 (on a ledger imported the same day); other engines measured 2026-06-11. Dedicated hosts of the same instance class, not the same physical host. Absolute timings can vary between hosts.",
     "All engines use the pinned 2026-06-01 DBLP archive. This differs from the older snapshots used in the SPARQLoscope paper, so absolute timings are not directly comparable to that paper.",
     "Virtuoso uses chunked TTLP loading; its ld_dir loader was broken in the tested Ubuntu package.",
     "Jena starts with a cold JVM/TDB cache and a 54 GB index on a 64 GB host; its completion count is cache-state sensitive.",
     "Oxigraph uses no warmup and one measured request, with a 180 s timeout, a memory cap, and restart on failure. This differs from the other engines' warmup/median-of-three protocol.",
     "This comparison measures query completion and latency. It does not assert result equivalence across all engines. See the per-query table for differences in performance.",
-    "[Reproduce the Fluree v4.2.8 run](v428-release/REPORT.md): pinned release binary, dataset and harness checksums, import and query commands."
+    "[Reproduce the Fluree v5.0.1 run](v501-release/REPORT.md): pinned release binary, dataset and harness checksums, import and query commands."
   ],
   "provenance": {
     "fluree": {
-      "harness": "v428-release/harness-sha256.json",
+      "harness": "v501-release/harness-sha256.json",
       "raw_timings": "engines/fluree.tsv",
       "summary": "engines/fluree_summary.tsv"
     }

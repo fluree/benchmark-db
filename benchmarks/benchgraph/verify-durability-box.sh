@@ -24,7 +24,7 @@ trace() { # name pid engine-args...
 }
 # Fluree, FLUREE_STORAGE_FSYNC=wal (as measured)
 pkill -f "fluree server ru[n]"; sleep 2; rm -rf ~/pokec/dur-fluree; mkdir -p ~/pokec/dur-fluree; cd ~/pokec/dur-fluree
-export FLUREE_CYPHER_ALLOW_FULL_SCAN=1 FLUREE_STORAGE_FSYNC=wal; unset FLUREE_REINDEX_MIN_BYTES
+export FLUREE_CYPHER_ALLOW_FULL_SCAN=1 FLUREE_STORAGE_FSYNC=wal FLUREE_REINDEX_MIN_BYTES=1048576  # 1 MiB novelty before a background reindex
 $FBIN init >/dev/null; $FBIN create pokec --from $DATA/pokec_small_import.cypher >/dev/null 2>&1; sync
 nohup $FBIN server run --listen-addr 127.0.0.1:8090 > /dev/null 2>&1 &
 fpid=$!; for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:8090/health && break; sleep 1; done
