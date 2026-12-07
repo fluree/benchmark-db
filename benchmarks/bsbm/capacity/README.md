@@ -1,6 +1,6 @@
 # BSBM capacity protocol
 
-This is the protocol behind the published [Fluree v5.0.1 results](../README.md) (December 2026). It uses the same BSBM queries and parameter generator with a **transport-only HTTP keepalive patch**. The original toolkit JAR remains intact. Historical short-run results use a different measurement protocol.
+This is the protocol behind the published [Fluree v5.0.2 results](../README.md) (December 2026). It uses the same BSBM queries and parameter generator with a **transport-only HTTP keepalive patch**. The original toolkit JAR remains intact. Historical short-run results use a different measurement protocol.
 
 Use the [engine setup instructions](../engines/README.md) for identical database resources and a separate generator per database. Generate the same scale on both hosts and verify its SHA256. Install JDK 21 on the generator, then:
 
@@ -29,7 +29,7 @@ python3 benchmarks/bsbm/capacity/run-cell.py \
 ```
 
 For QLever, use `--engine qlever`, endpoint `/`, `--workload select` and omit `--graph`. For Fluree, use `--engine fluree`, endpoint `/v1/fluree/query/bsbm:main` and omit `--graph`.
-The v5.0.1 results use the build listed in the [BSBM README](../README.md#build-and-environment),
+The published Fluree results use the builds listed in the [BSBM README](../README.md#build-and-environment),
 `FLUREE_STORAGE_FSYNC=1`, `FLUREE_INDEXING_ENABLED=true`,
 `FLUREE_REINDEX_MIN_BYTES=2097152`, and server `--log-level warn`. Set those environment
 variables for both import and serving, except for Explore-and-Update at 1M, which runs
@@ -62,7 +62,7 @@ For each client count, pilot with `max(2, 2 × clients)` measured mixes. Freeze 
 
 ## Explore-and-Update
 
-Run Update at **1M only**, on Fluree and Virtuoso. The mix has **30 operations**, including five updates; mixed-workload QPS is not write TPS.
+Run Update at **1M** on Fluree and Virtuoso. The published Fluree report also runs it at one client at 100M and 200M, and with the full client sweep at 1B, each from a store generated with the toolkit's update-dataset option (`-ud`), which holds out the insert payloads. The mix has **30 operations**, including five updates; mixed-workload QPS is not write TPS.
 
 Use 1/4/8/16/32/64 clients and three repetitions of **400 measured mixes plus two mutating warmup mixes**. This consumes 804 of the standard 1,000 insert payloads. The runner rejects exhaustion rather than allowing empty inserts. These are fixed-work mutation measurements; use `--minimum-seconds 0` and disclose their durations rather than describing them as sustained 180-second runs.
 

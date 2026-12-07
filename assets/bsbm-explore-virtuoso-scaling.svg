@@ -1,10 +1,10 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1120' height='520' viewBox='0 0 1120 520' font-family='-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'>
-<rect width='1120' height='520' fill='white'/>
+<svg xmlns='http://www.w3.org/2000/svg' width='1120' height='544' viewBox='0 0 1120 544' font-family='-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'>
+<rect width='1120' height='544' fill='white'/>
 <text x='66' y='28' font-size='17' font-weight='700' fill='#1e293b'>BSBM Explore, full mix · throughput vs concurrent clients</text>
 <text x='66' y='47' font-size='12' fill='#64748b'>25-query Explore mix (11 templates) · m7a.4xlarge database · separate m7a.2xlarge driver · median of 3 repeats</text>
 <text x='66' y='70' font-size='13' font-weight='700' fill='#1e293b'>HIGHER IS FASTER · QMpH (query mixes per hour) · each panel has its own scale</text>
 <line x1='66' y1='90' x2='84' y2='90' stroke='#0d9488' stroke-width='3.2'/>
-<text x='90' y='94' font-size='12' font-weight='700' fill='#0d9488'>Fluree v5.0.1</text>
+<text x='90' y='94' font-size='12' font-weight='700' fill='#0d9488'>Fluree v5.0.2</text>
 <line x1='205.60000000000002' y1='90' x2='223.60000000000002' y2='90' stroke='#6366f1' stroke-width='2'/>
 <text x='229.60000000000002' y='94' font-size='12' font-weight='400' fill='#6366f1'>Virtuoso 7.2.17</text>
 <circle cx='371.6' cy='90' r='3.6' fill='#64748b'/>
@@ -14,6 +14,8 @@
 <text x='473.5' y='94' font-size='11' fill='#64748b'>failed a repeat check</text>
 <path d='M619.1 85.5 L628.1 94.5 M628.1 85.5 L619.1 94.5' stroke='#64748b' stroke-width='2.2' fill='none'/>
 <text x='632.6' y='94' font-size='11' fill='#64748b'>run errored, no median</text>
+<path d='M788.8 85.0 L793.8 90.0 L788.8 95.0 L783.8 90.0 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
+<text x='797.8' y='94' font-size='11' fill='#64748b'>Fluree v5.0.1 cell</text>
 <text x='66.0' y='132' font-size='14' font-weight='700' fill='#1e293b'>1M</text>
 <text x='92.0' y='132' font-size='11' fill='#64748b'>724 k triples</text>
 <line x1='66.0' y1='416.0' x2='296.0' y2='416.0' stroke='#e2e8f0'/>
@@ -50,21 +52,21 @@
 <circle cx='181.0' cy='397.1' r='3.8' fill='white' stroke='#6366f1' stroke-width='1.8'/>
 <circle cx='219.3' cy='403.0' r='3.8' fill='white' stroke='#6366f1' stroke-width='1.8'/>
 <circle cx='257.7' cy='397.9' r='3.8' fill='white' stroke='#6366f1' stroke-width='1.8'/>
-<line x1='66.0' y1='405.8' x2='104.3' y2='375.6' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='104.3' y1='375.6' x2='142.7' y2='341.0' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='142.7' y1='341.0' x2='181.0' y2='295.4' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='181.0' y1='295.4' x2='219.3' y2='204.7' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='219.3' y1='204.7' x2='257.7' y2='183.7' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='257.7' y1='183.7' x2='296.0' y2='188.8' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='66.0' y1='405.8' x2='104.3' y2='375.7' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='104.3' y1='375.7' x2='142.7' y2='341.5' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='142.7' y1='341.5' x2='181.0' y2='295.8' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='181.0' y1='295.8' x2='219.3' y2='206.1' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='219.3' y1='206.1' x2='257.7' y2='185.7' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='257.7' y1='185.7' x2='296.0' y2='190.4' stroke='#0d9488' stroke-width='3.2'/>
 <circle cx='66.0' cy='405.8' r='3.6' fill='#0d9488'/>
-<circle cx='104.3' cy='375.6' r='3.6' fill='#0d9488'/>
-<circle cx='142.7' cy='341.0' r='3.6' fill='#0d9488'/>
-<circle cx='181.0' cy='295.4' r='3.6' fill='#0d9488'/>
-<circle cx='219.3' cy='204.7' r='3.6' fill='#0d9488'/>
-<circle cx='257.7' cy='183.7' r='3.6' fill='#0d9488'/>
-<circle cx='296.0' cy='188.8' r='3.6' fill='#0d9488'/>
-<text x='306.0' y='192.8' font-size='12' font-weight='700' fill='#0d9488'>5.05M</text>
-<text x='346.0' y='192.8' font-size='10' fill='#64748b'>@128</text>
+<circle cx='104.3' cy='375.7' r='3.6' fill='#0d9488'/>
+<circle cx='142.7' cy='341.5' r='3.6' fill='#0d9488'/>
+<circle cx='181.0' cy='295.8' r='3.6' fill='#0d9488'/>
+<circle cx='219.3' cy='206.1' r='3.6' fill='#0d9488'/>
+<circle cx='257.7' cy='185.7' r='3.6' fill='#0d9488'/>
+<circle cx='296.0' cy='190.4' r='3.6' fill='#0d9488'/>
+<text x='306.0' y='194.4' font-size='12' font-weight='700' fill='#0d9488'>5.01M</text>
+<text x='346.0' y='194.4' font-size='10' fill='#64748b'>@128</text>
 <text x='306.0' y='401.9' font-size='12' font-weight='400' fill='#6366f1'>403k</text>
 <text x='338.8' y='401.9' font-size='10' fill='#64748b'>@64</text>
 <text x='426.0' y='132' font-size='14' font-weight='700' fill='#1e293b'>100M</text>
@@ -104,14 +106,14 @@
 <line x1='426.0' y1='400.9' x2='472.0' y2='355.6' stroke='#0d9488' stroke-width='3.2'/>
 <line x1='472.0' y1='355.6' x2='518.0' y2='308.2' stroke='#0d9488' stroke-width='3.2'/>
 <line x1='518.0' y1='308.2' x2='564.0' y2='229.5' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='564.0' y1='229.5' x2='610.0' y2='174.2' stroke='#0d9488' stroke-width='3.2'/>
-<line x1='610.0' y1='174.2' x2='656.0' y2='173.6' stroke='#0d9488' stroke-width='3.2'/>
-<circle cx='426.0' cy='400.9' r='3.6' fill='#0d9488'/>
-<circle cx='472.0' cy='355.6' r='3.6' fill='#0d9488'/>
-<circle cx='518.0' cy='308.2' r='3.6' fill='#0d9488'/>
-<circle cx='564.0' cy='229.5' r='3.6' fill='#0d9488'/>
-<circle cx='610.0' cy='174.2' r='3.6' fill='#0d9488'/>
-<circle cx='656.0' cy='173.6' r='3.6' fill='#0d9488'/>
+<line x1='564.0' y1='229.5' x2='610.0' y2='174.8' stroke='#0d9488' stroke-width='3.2'/>
+<line x1='610.0' y1='174.8' x2='656.0' y2='173.6' stroke='#0d9488' stroke-width='3.2'/>
+<path d='M426.0 395.9 L431.0 400.9 L426.0 405.9 L421.0 400.9 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
+<path d='M472.0 350.6 L477.0 355.6 L472.0 360.6 L467.0 355.6 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
+<path d='M518.0 303.2 L523.0 308.2 L518.0 313.2 L513.0 308.2 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
+<path d='M564.0 224.5 L569.0 229.5 L564.0 234.5 L559.0 229.5 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
+<circle cx='610.0' cy='174.8' r='3.6' fill='#0d9488'/>
+<path d='M656.0 168.6 L661.0 173.6 L656.0 178.6 L651.0 173.6 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
 <text x='666.0' y='177.6' font-size='12' font-weight='700' fill='#0d9488'>1.08M</text>
 <text x='706.0' y='177.6' font-size='10' fill='#64748b'>@64</text>
 <text x='666.0' y='381.9' font-size='12' font-weight='400' fill='#6366f1'>169k</text>
@@ -141,15 +143,16 @@
 <line x1='878.0' y1='311.5' x2='924.0' y2='227.2' stroke='#0d9488' stroke-width='3.2'/>
 <line x1='924.0' y1='227.2' x2='970.0' y2='214.1' stroke='#0d9488' stroke-width='3.2'/>
 <line x1='970.0' y1='214.1' x2='1016.0' y2='216.8' stroke='#0d9488' stroke-width='3.2'/>
-<circle cx='786.0' cy='402.0' r='3.6' fill='#0d9488'/>
-<circle cx='832.0' cy='361.9' r='3.6' fill='#0d9488'/>
-<circle cx='878.0' cy='311.5' r='3.6' fill='#0d9488'/>
-<circle cx='924.0' cy='227.2' r='3.6' fill='#0d9488'/>
-<circle cx='970.0' cy='214.1' r='3.6' fill='#0d9488'/>
-<circle cx='1016.0' cy='216.8' r='3.6' fill='#0d9488'/>
+<path d='M786.0 397.0 L791.0 402.0 L786.0 407.0 L781.0 402.0 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
+<path d='M832.0 356.9 L837.0 361.9 L832.0 366.9 L827.0 361.9 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
+<path d='M878.0 306.5 L883.0 311.5 L878.0 316.5 L873.0 311.5 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
+<path d='M924.0 222.2 L929.0 227.2 L924.0 232.2 L919.0 227.2 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
+<path d='M970.0 209.1 L975.0 214.1 L970.0 219.1 L965.0 214.1 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
+<path d='M1016.0 211.8 L1021.0 216.8 L1016.0 221.8 L1011.0 216.8 Z' fill='#0d9488' stroke='#0d9488' stroke-width='0'/>
 <text x='1026.0' y='220.8' font-size='12' font-weight='700' fill='#0d9488'>148k</text>
 <text x='1058.8' y='220.8' font-size='10' fill='#64748b'>@64</text>
-<text x='66' y='506' font-size='11' fill='#64748b'>1B: Fluree only (Virtuoso was not run at 1B), on an r7a.4xlarge (same 16 vCPU, 128 GiB) because the 104 GB ledger exceeds 64 GiB.</text>
-<text x='66' y='491' font-size='11' fill='#64748b'>Fluree's 1M 128-client cell was run because its c64 beat c32 by more than 5%.</text>
-<text x='66' y='476' font-size='11' fill='#64748b'>QLever not shown: the full mix requires RDF/XML DESCRIBE/CONSTRUCT responses, which QLever 0.6.0 does not return to the driver.</text>
+<text x='66' y='530' font-size='11' fill='#64748b'>Diamonds: Fluree read cells that keep the v5.0.1 figure because v5.0.2's median came in more than 1% lower; all other Fluree points are v5.0.2.</text>
+<text x='66' y='515' font-size='11' fill='#64748b'>1B: Fluree only (Virtuoso was not run at 1B), on an r7a.4xlarge (same 16 vCPU, 128 GiB) because the 104 GB ledger exceeds 64 GiB.</text>
+<text x='66' y='500' font-size='11' fill='#64748b'>Fluree's 1M 128-client cell was run because its c64 beat c32 by more than 5%.</text>
+<text x='66' y='485' font-size='11' fill='#64748b'>QLever not shown: the full mix requires RDF/XML DESCRIBE/CONSTRUCT responses, which QLever 0.6.0 does not return to the driver.</text>
 </svg>

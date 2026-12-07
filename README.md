@@ -78,11 +78,11 @@ September 11, 2026, on the same instance type.
 
 ## RDF / SPARQL throughput — BSBM: QLever and Virtuoso
 
-**Fluree v5.0.1 has the highest validated throughput in every comparison** with QLever
+**Fluree has the highest validated throughput in every comparison** with QLever
 0.6.0 and Virtuoso 7.2.17 on the Berlin SPARQL Benchmark, single-client cells included, at
 1M, 100M and 200M triples. On the SELECT-only Explore mix, Fluree's peak is **13.2×
 Virtuoso's and 100× QLever's at 1M triples**, and **6.5× and 28× at 100M**, where Fluree
-reaches **1,134,362 query mixes per hour** with 64 clients. Every Fluree cell completed with zero
+reaches **1,133,686 query mixes per hour** with 32 clients. Every Fluree cell completed with zero
 timeouts and zero driver errors, with fsync enabled.
 
 BSBM measures **throughput** on an e-commerce workload: each client repeatedly runs a mix
@@ -91,19 +91,20 @@ mixes per hour (QMpH). All three engines ran the same pinned driver, datasets, s
 query mixes on an AWS `m7a.4xlarge` database with a separate `m7a.2xlarge` driver; every
 cell is the median of three repeats. The full-Explore chart also shows Fluree alone at
 **1B triples**, peaking at **149,576 QMpH** with 32 clients on an `r7a.4xlarge` (the same
-16 vCPU with 128 GiB, because the 104 GB ledger is larger than 64 GiB).
+16 vCPU with 128 GiB, because the 104 GB ledger is larger than 64 GiB); at 1B, durable
+Explore-and-Update peaks at **9,041 QMpH** with 8 clients.
 
-![BSBM full Explore mix throughput vs clients at 1M, 100M and 1B triples for Fluree v5.0.1 and Virtuoso 7.2.17 (Fluree only at 1B); higher is faster](assets/bsbm-explore-virtuoso-scaling.svg)
+![BSBM full Explore mix throughput vs clients at 1M, 100M and 1B triples for Fluree v5.0.2 (diamonds: v5.0.1 cells) and Virtuoso 7.2.17 (Fluree only at 1B); higher is faster](assets/bsbm-explore-virtuoso-scaling.svg)
 
-![BSBM Business Intelligence throughput vs clients at 1M triples for Fluree v5.0.1 and QLever 0.6.0; higher is faster](assets/bsbm-bi-1m-scaling.svg)
+![BSBM Business Intelligence throughput vs clients at 1M triples for Fluree v5.0.2 (diamonds: v5.0.1 cells) and QLever 0.6.0; higher is faster](assets/bsbm-bi-1m-scaling.svg)
 
-![BSBM Explore-and-Update throughput vs clients at 1M triples for Fluree v5.0.1 and Virtuoso 7.2.17; higher is faster](assets/bsbm-update-1m-scaling.svg)
+![BSBM Explore-and-Update throughput vs clients at 1M triples for Fluree v5.0.2 and Virtuoso 7.2.17; higher is faster](assets/bsbm-update-1m-scaling.svg)
 
 Single-client results are closer, and Fluree still leads each one: its smallest lead is
 **1.7× QLever** on single-client Business Intelligence at 200M triples (2.8× at 100M), and
-on single-client SELECT and full Explore it is at least 2.5× Virtuoso (both at 200M). With
+on single-client SELECT and full Explore it is at least 2.6× Virtuoso (both at 200M). With
 durable, fsync-before-acknowledgement writes, Fluree's Explore-and-Update throughput at 1M
-is 5.2× Virtuoso's at one client and 8.4× at peak. Filled chart points passed every validation check; hollow points on dashed
+is 5.7× Virtuoso's at one client and 9.4× at peak. Filled chart points passed every validation check; hollow points on dashed
 segments have a median but failed a check; ✕ marks a cell where a repeat errored, so it
 has no median. QLever 0.6.0 cannot return the RDF/XML the full Explore mix requires, and
 Virtuoso's BI results at 1M are incorrect for one query, so not every engine appears in
@@ -112,12 +113,13 @@ every chart; the
 coverage and caveats.
 
 → **[Full BSBM report](benchmarks/bsbm/README.md)** ·
-[Fluree results at every scale and client count](benchmarks/bsbm/README.md#results--fluree-v501) ·
-[cross-engine cells](benchmarks/bsbm/reports/v5.0.1/comparison.tsv) ·
-[raw driver XML](benchmarks/bsbm/reports/v5.0.1/runs/)
+[Fluree results at every scale and client count](benchmarks/bsbm/README.md#results--fluree-v502) ·
+[cross-engine cells](benchmarks/bsbm/reports/v5.0.2/comparison.tsv) ·
+[raw driver XML](benchmarks/bsbm/reports/v5.0.2/runs/)
 
-Fluree: v5.0.1, measured December 3, 2026. QLever and Virtuoso:
-measured September 2026, not re-run.
+Fluree: v5.0.2, measured December 7, 2026; read cells that keep their v5.0.1 figure
+(measured December 3, 2026) are marked in the [report](benchmarks/bsbm/README.md#releases).
+QLever and Virtuoso: measured September 2026, not re-run.
 
 ## Other benchmarks
 
