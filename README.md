@@ -2,8 +2,9 @@
 
 **Fluree is a multi-modal database with an RDF foundation, supporting SPARQL, Cypher,
 GraphQL, and Fluree JSON-LD query.**
-This repository contains reproducible benchmarks for [Fluree](https://labs.flur.ee)
-and other engines, with datasets, hardware, versions, raw timings and setup commands.
+This repository contains reproducible benchmarks for [Fluree DB](https://github.com/fluree/db)
+([docs](https://labs.flur.ee)) and other engines, with datasets, hardware, versions,
+raw timings and setup commands.
 
 | Across data models · [BSBM Explore](benchmarks/bsbm/cross-model/README.md) | RDF / SPARQL · [DBLP-core](benchmarks/sparqloscope/reports/dblp-core/REPORT.md) | Property graph / Cypher · [Pokec](benchmarks/benchgraph/reports/pokec/REPORT.md) |
 |---|---|---|
