@@ -1,0 +1,6 @@
+products
+[{"$match": {"types": %%@ProductType@%%, "features": %%@ProductFeature1@%%,
+             "$or": [{"propertyNum1": {"$gt": %%@x@%%}, "features": %%@ProductFeature2@%%},
+                     {"propertyNum2": {"$gt": %%@y@%%}, "features": %%@ProductFeature3@%%}]}},
+ {"$sort": {"label": 1}}, {"$skip": 5}, {"$limit": 10},
+ {"$project": {"_id": 1, "label": 1, "propertyTextual": "$propertyTex1"}}]

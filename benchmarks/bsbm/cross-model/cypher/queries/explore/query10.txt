@@ -1,0 +1,5 @@
+MATCH (o:Offer)-[:PRODUCT]->(:Product {nr: $$@ProductXYZ@$$}), (o)-[:VENDOR]->(v:Vendor)
+WHERE v.country = 'US' AND o.deliveryDays <= 3 AND o.validTo > localdatetime($$@currentDate@T00:00:00$$)
+RETURN DISTINCT o.nr AS offer, o.price AS price
+ORDER BY price
+LIMIT 10

@@ -1,0 +1,2 @@
+MATCH (:Review {nr: $$@ReviewXYZ@$$})-[:REVIEWER]->(x:Person)
+RETURN x

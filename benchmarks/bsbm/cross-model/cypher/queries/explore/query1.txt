@@ -1,0 +1,6 @@
+MATCH (:ProductType {nr: $$@ProductType@$$})<-[:TYPE]-(p:Product)-[:FEATURE]->(:ProductFeature {nr: $$@ProductFeature1@$$})
+MATCH (p)-[:FEATURE]->(:ProductFeature {nr: $$@ProductFeature2@$$})
+WHERE p.propertyNum1 > $$@x@$$
+RETURN DISTINCT p.nr AS product, p.label AS label
+ORDER BY label
+LIMIT 10

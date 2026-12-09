@@ -1,0 +1,3 @@
+MATCH (o:Offer {nr: $$@OfferXYZ@$$})-[:PRODUCT]->(p:Product), (o)-[:VENDOR]->(v:Vendor)
+RETURN o.nr AS offer, p.nr AS productURI, p.label AS productlabel, v.label AS vendorname, v.homepage AS vendorhomepage,
+       o.offerWebpage AS offerURL, o.price AS price, o.deliveryDays AS deliveryDays, o.validTo AS validuntil

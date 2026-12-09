@@ -1,0 +1,5 @@
+products
+[{"$match": {"types": %%@ProductType@%%, "$and": [{"features": %%@ProductFeature1@%%}, {"features": {"$ne": %%@ProductFeature2@%%}}],
+             "propertyNum1": {"$gt": %%@x@%%}, "propertyNum3": {"$lt": %%@y@%%}}},
+ {"$sort": {"label": 1}}, {"$limit": 10},
+ {"$project": {"_id": 1, "label": 1}}]

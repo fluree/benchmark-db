@@ -1,0 +1,8 @@
+MATCH (p:Product {nr: $$@ProductXYZ@$$})
+OPTIONAL MATCH (p)<-[:PRODUCT]-(o:Offer)
+  WHERE o.validTo > $$@currentDate@T00:00:00$$ AND (o)-[:VENDOR]->(:Vendor {country: 'DE'})
+OPTIONAL MATCH (o)-[:VENDOR]->(v:Vendor)
+OPTIONAL MATCH (p)<-[:REVIEW_FOR]-(r:Review)
+OPTIONAL MATCH (r)-[:REVIEWER]->(rv:Person)
+RETURN p.label AS productLabel, o.nr AS offer, o.price AS price, v.nr AS vendor, v.label AS vendorTitle,
+       r.nr AS review, r.title AS revTitle, rv.nr AS reviewer, rv.name AS revName, r.rating1 AS rating1, r.rating2 AS rating2

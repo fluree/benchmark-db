@@ -1,0 +1,7 @@
+MATCH (:ProductType {nr: $$@ProductType@$$})<-[:TYPE]-(p:Product)-[:FEATURE]->(:ProductFeature {nr: $$@ProductFeature1@$$})
+WHERE (p.propertyNum1 > $$@x@$$ AND (p)-[:FEATURE]->(:ProductFeature {nr: $$@ProductFeature2@$$}))
+   OR (p.propertyNum2 > $$@y@$$ AND (p)-[:FEATURE]->(:ProductFeature {nr: $$@ProductFeature3@$$}))
+RETURN DISTINCT p.nr AS product, p.label AS label, p.propertyTex1 AS propertyTextual
+ORDER BY label
+SKIP 5
+LIMIT 10

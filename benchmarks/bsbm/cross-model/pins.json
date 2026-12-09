@@ -1,0 +1,123 @@
+{
+  "toolkit_zip_sha256": "40f5e59baadec3af0014b7647989d3e0fc0476af25e84a4bc9d7f8cd81520aaa",
+  "scales": {
+    "1m": {
+      "pc": 2785,
+      "rows": {
+        "productfeature": 4745,
+        "producttype": 151,
+        "producer": 60,
+        "product": 2785,
+        "producttypeproduct": 11140,
+        "productfeatureproduct": 57134,
+        "vendor": 29,
+        "offer": 55700,
+        "person": 1417,
+        "review": 27850
+      },
+      "parameter_sha256": {
+        "cdlw.dat": "366012f87a5ace900aaed535e8836ad571c5760d54712334c0a5686b6abec3e6",
+        "pp.dat": "edf0a230f52f41c6974b079fb95a6d2e429e8fab63c2b6a4eccf3ec189a6eece",
+        "pth.dat": "0d62c9394643996a8bbb542c6efd964535d244f6b78551ebd2cde5d7475863de",
+        "rr.dat": "5a1a5fd85c55430c2344e52e682912528ca821b17b3e57e0a77d1bba38d8b1c2",
+        "vo.dat": "9e647461130c8500fd6c3e28b35a21944c5d96d053726906ab3f5276ab8a021a"
+      },
+      "dump_sha256": {
+        "01ProductFeature.sql": "4f86459e3339bfaf4ab1277c1b54609bc49d408a79f9cae622490226ff4632c0",
+        "02ProductType.sql": "10776f9d2416b48a7dd3cb29d3521308bd8689312ae855b7b6fd01dcc523d956",
+        "03Producer.sql": "5ad4a34da03c67c1fc0ff12920772fb10007411c31950e816f8a1c02b4c9db33",
+        "04Product.sql": "6b0d1017a96f86cb9ed9c4a4b5edfc0c37271fdcdf977c16c2645ce98316b431",
+        "05ProductTypeProduct.sql": "3151425fc12586a6b4db715b8cd3871e76b512e752a54505b42ee006e3bb5878",
+        "06ProductFeatureProduct.sql": "9a815c736f7e468cc7ecf81db8eefebee3ee18d0b2cca0960d289cc87ee66e88",
+        "07Vendor.sql": "48fb9664d43f27ba19c58f17945ee8484d7193a926e0aa92fba7b96c491bff1d",
+        "08Offer.sql": "f1fa540d0393fb6502bc271ce43a62ac423cf96d68fb14557af00ee8adfd3aad",
+        "09Person.sql": "90948056559c81f6ed454d1253a3b8c6b690a619844e0dec565ca127a934d667",
+        "10Review.sql": "b7ac22ca8d9d413b0ea23a31e24f45e09f73bab603468a037527868f834151c7"
+      },
+      "ntriples": {
+        "triples": 1000312,
+        "sha256": "cdcef126195cee2c3e811b472944a87d96a6195029b3330fcc99501a8c78f5b0"
+      }
+    },
+    "100m": {
+      "pc": 284826,
+      "rows": {
+        "productfeature": 47884,
+        "producttype": 2011,
+        "producer": 5618,
+        "product": 284826,
+        "producttypeproduct": 1424130,
+        "productfeatureproduct": 5533832,
+        "vendor": 2896,
+        "offer": 5696520,
+        "person": 146093,
+        "review": 2848260
+      },
+      "parameter_sha256": {
+        "cdlw.dat": "60e4f34cb2c0368883ac5590900ac173096ff609242f06b01df928f20929bc11",
+        "pp.dat": "3a35a9a0d9a21051a688dc922bca7b525e2bfa84c36b41f09b26ac723924abbd",
+        "pth.dat": "6a60271f76c1e790caa350a1b2d980d3f2387f44e4793f59df7d824b4a3c4821",
+        "rr.dat": "9a1d6c5fb156913e6418282b2832ecef0b87c126c4b20cd7fc497f2912d6a11b",
+        "vo.dat": "3c12aa742a7f73af7bc4a609c8216e1dda19cdd2b6bc45db8dd3fa4ce5315300"
+      },
+      "ntriples": {
+        "triples": 100000748,
+        "sha256": "9f72d493f1a8040558afdeb5b719dae9037625bb4911b36387a44746097707ba"
+      }
+    }
+  },
+  "images": {
+    "neo4j": "neo4j@sha256:577eb43120e8688e62e753e962c47d30044ecaa95147ee5386c29f226b878008",
+    "memgraph": "memgraph/memgraph@sha256:aeaf28d94f291ecb60a7bf0c39d189120623f99ab5248e6bac562a81b9613685",
+    "falkordb": "falkordb/falkordb@sha256:bef8acb1d8ed9ff8d2ea251767e75c6c05cfa759f7c6bc7e1c122f27d0ea4d7f",
+    "mongodb": "mongo@sha256:bdc216e9d5a6ec2cfdac789b5832fdab64cd32055f59885cae918a92de63c361"
+  },
+  "image_tags": {
+    "neo4j": "neo4j:5.26-community (Neo4j 5.26.33 Community)",
+    "memgraph": "memgraph/memgraph:3.11.0 (Memgraph 3.11.0)",
+    "falkordb": "falkordb/falkordb (FalkorDB 6.0.4)",
+    "mongodb": "mongo:8.0 (MongoDB 8.0.38)"
+  },
+  "apt_measured": {
+    "postgres": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+    "mysql": "MySQL 8.0.46-0ubuntu0.24.04.5"
+  },
+  "falkordb_bulk_loader": "1.2.0",
+  "driver_jars": {
+    "https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.4.0/mysql-connector-j-8.4.0.jar": "d77962877d010777cff997015da90ee689f0f4bb76848340e1488f2b83332af5",
+    "https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar": "188976721ead8e8627eb6d8389d500dccc0c9bebd885268a3047180274a6031e",
+    "https://repo1.maven.org/maven2/org/neo4j/driver/neo4j-java-driver-all/5.28.5/neo4j-java-driver-all-5.28.5.jar": "85bf6dd4ddb6976054fab7be842c7b7f9a02cd877f8373df966f4faac0132cde",
+    "https://repo1.maven.org/maven2/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28",
+    "https://repo1.maven.org/maven2/com/falkordb/jfalkordb/0.17.0/jfalkordb-0.17.0.jar": "673ee63d51f69c00bf3935df23b193d744a84743735079b2d672152f28355b56",
+    "https://repo1.maven.org/maven2/redis/clients/jedis/8.0.2/jedis-8.0.2.jar": "34fb85c67291fd70cee4e2e86240b0c155ea8b998175975e264d86baaf54ffc2",
+    "https://repo1.maven.org/maven2/org/apache/commons/commons-pool2/2.13.1/commons-pool2-2.13.1.jar": "f77a5060d6936a9144023584232f9de3f2248f1abfe156e9d31795f18770674f",
+    "https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0",
+    "https://repo1.maven.org/maven2/org/json/json/20260719/json-20260719.jar": "c243f45f9590c12694a4142ed3f07fc70dfb71e4daebd05ae234bf92a2da92a6",
+    "https://repo1.maven.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.jar": "2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c36f",
+    "https://repo1.maven.org/maven2/redis/clients/authentication/redis-authx-core/0.1.1-beta2/redis-authx-core-0.1.1-beta2.jar": "cc56edb08b3df8562cddac108dca61907d21cc4ad04de05e9f5d1b01058390af",
+    "https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+    "https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/5.15.0/mongodb-driver-sync-5.15.0.jar": "07efcdfac4c7c3cd75b5b763d2f5e0cd6d27249d14b24323ebbc445a58130279",
+    "https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-core/5.15.0/mongodb-driver-core-5.15.0.jar": "4896379523709083c7616e28c1aa87a5713af2b403e8ec6c84f1cb2a062813a7",
+    "https://repo1.maven.org/maven2/org/mongodb/bson/5.15.0/bson-5.15.0.jar": "63282b2f4be2dafe60365444944a4aea1e289538d50d1bc6aad507ac4eb83078",
+    "https://repo1.maven.org/maven2/org/mongodb/bson-record-codec/5.15.0/bson-record-codec-5.15.0.jar": "d1a68e0bc8bf3e6af94fcf35867b188bfa55df43f79df31450286d02a753de61"
+  },
+  "rdf_releases": {
+    "virtuoso": {
+      "version": "Virtuoso Open Source 7.2.17 (commit c4fd28e38e0abe9b6c9841409da29c27878d8ac5)",
+      "url": "https://github.com/openlink/virtuoso-opensource/releases/download/v7.2.17/virtuoso-opensource.x86_64-generic_glibc25-linux-gnu.tar.gz",
+      "sha256": "45385ea8c1940e41d88d628f9318bbc992081c4cd5c4e18b57277b6df516b15b",
+      "admin_client_apt": "virtuoso-opensource-7-bin=7.2.5.1+dfsg1-0.8build1"
+    },
+    "oxigraph": {
+      "version": "Oxigraph 0.5.13",
+      "url": "https://github.com/oxigraph/oxigraph/releases/download/v0.5.13/oxigraph_v0.5.13_x86_64_linux_gnu",
+      "sha256": "05f54af6d7ebd73888a600bcf25017ef304c51726428f6dae10d32e9185618be"
+    }
+  },
+  "rdf_classes": {
+    "product": "http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Product",
+    "offer": "http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/Offer",
+    "review": "http://purl.org/stuff/rev#Review",
+    "person": "http://xmlns.com/foaf/0.1/Person"
+  }
+}

@@ -1,0 +1,6 @@
+offers
+[{"$match": {"product": %%@ProductXYZ@%%, "deliveryDays": {"$lte": 3}, "validTo": {"$gt": {"$date": %%@currentDate@T00:00:00Z%%}}}},
+ {"$lookup": {"from": "vendors", "localField": "vendor", "foreignField": "_id", "pipeline": [{"$match": {"country": "US"}}], "as": "v"}},
+ {"$unwind": "$v"},
+ {"$sort": {"price": 1}}, {"$limit": 10},
+ {"$project": {"_id": 1, "price": 1}}]

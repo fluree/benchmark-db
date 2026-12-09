@@ -1,0 +1,97 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='580' viewBox='0 0 1100 580' font-family='-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'>
+<rect width='1100' height='580' fill='white'/>
+<text x='70' y='28' font-size='17' font-weight='700' fill='#1e293b'>BSBM 100M Explore · 64 concurrent clients · 16 vs 32 vCPU database server</text>
+<text x='70' y='47' font-size='12' fill='#64748b'>25-query Explore mix · same data, queries and driver for every engine · median of 3 repeats · separate driver host</text>
+<text x='70' y='72' font-size='13' font-weight='700' fill='#1e293b'>HIGHER IS FASTER · QMpH (query mixes per hour)</text>
+<rect x='70' y='86' width='14' height='14' rx='2' fill='#bec5ce'/>
+<text x='90' y='97' font-size='12' fill='#1e293b'>16 vCPU · m7a.4xlarge (16 vCPU, 64 GiB)</text>
+<rect x='373.4' y='86' width='14' height='14' rx='2' fill='#64748b'/>
+<text x='393.4' y='97' font-size='12' fill='#1e293b'>32 vCPU · m7a.8xlarge (32 vCPU, 128 GiB)</text>
+<text x='683.4' y='97' font-size='11' fill='#64748b'>×N = 32 vCPU ÷ 16 vCPU</text>
+<rect x='70' y='108' width='12' height='12' rx='2' fill='#0d9488'/>
+<text x='87' y='118' font-size='11.5' fill='#1e293b'>RDF / SPARQL</text>
+<rect x='183.4' y='108' width='12' height='12' rx='2' fill='#257de0'/>
+<text x='200.4' y='118' font-size='11.5' fill='#1e293b'>property graph / Cypher</text>
+<rect x='365.0' y='108' width='12' height='12' rx='2' fill='#f47230'/>
+<text x='382.0' y='118' font-size='11.5' fill='#1e293b'>relational / SQL</text>
+<rect x='503.2' y='108' width='12' height='12' rx='2' fill='#f2a600'/>
+<text x='520.2' y='118' font-size='11.5' fill='#1e293b'>document / aggregation</text>
+<line x1='70' y1='468.0' x2='1076' y2='468.0' stroke='#e2e8f0'/>
+<text x='63' y='472.0' font-size='10.5' fill='#64748b' text-anchor='end'>0</text>
+<line x1='70' y1='402.4' x2='1076' y2='402.4' stroke='#e2e8f0'/>
+<text x='63' y='406.4' font-size='10.5' fill='#64748b' text-anchor='end'>500k</text>
+<line x1='70' y1='336.8' x2='1076' y2='336.8' stroke='#e2e8f0'/>
+<text x='63' y='340.8' font-size='10.5' fill='#64748b' text-anchor='end'>1M</text>
+<line x1='70' y1='271.2' x2='1076' y2='271.2' stroke='#e2e8f0'/>
+<text x='63' y='275.2' font-size='10.5' fill='#64748b' text-anchor='end'>1.5M</text>
+<line x1='70' y1='205.6' x2='1076' y2='205.6' stroke='#e2e8f0'/>
+<text x='63' y='209.6' font-size='10.5' fill='#64748b' text-anchor='end'>2M</text>
+<line x1='70' y1='140.0' x2='1076' y2='140.0' stroke='#e2e8f0'/>
+<text x='63' y='144.0' font-size='10.5' fill='#64748b' text-anchor='end'>2.5M</text>
+<line x1='70' y1='468' x2='1076' y2='468' stroke='#64748b' stroke-opacity='0.5'/>
+<path d='M91.4 468.0 V330.7 Q91.4 326.7 95.4 326.7 H120.9 Q124.9 326.7 124.9 330.7 V468.0 Z' fill='#99d2cd'/>
+<text x='108.1' y='320.7' font-size='11.5' font-weight='400' fill='#1e293b' text-anchor='middle'>1.08M</text>
+<path d='M126.9 468.0 V199.5 Q126.9 195.5 130.9 195.5 H156.4 Q160.4 195.5 160.4 199.5 V468.0 Z' fill='#0d9488'/>
+<text x='143.7' y='189.5' font-size='11.5' font-weight='700' fill='#1e293b' text-anchor='middle'>2.08M</text>
+<text x='125.9' y='487' font-size='12' font-weight='700' fill='#1e293b' text-anchor='middle'>Fluree v5.0.1</text>
+<text x='125.9' y='503' font-size='10.5' fill='#64748b' text-anchor='middle'>RDF</text>
+<text x='125.9' y='521' font-size='12' font-weight='700' fill='#1e293b' text-anchor='middle'>×1.93</text>
+<path d='M203.1 468.0 V387.7 Q203.1 383.7 207.1 383.7 H232.7 Q236.7 383.7 236.7 387.7 V468.0 Z' fill='#a3c8f2'/>
+<text x='219.9' y='377.7' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>643k†</text>
+<path d='M238.7 468.0 V299.9 Q238.7 295.9 242.7 295.9 H268.2 Q272.2 295.9 272.2 299.9 V468.0 Z' fill='#257de0'/>
+<text x='255.4' y='289.9' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>1.31M</text>
+<text x='237.7' y='487' font-size='12' font-weight='600' fill='#1e293b' text-anchor='middle'>Neo4j 5.26 Community</text>
+<text x='237.7' y='503' font-size='10.5' fill='#64748b' text-anchor='middle'>property graph</text>
+<text x='237.7' y='521' font-size='12' font-weight='700' fill='#1e293b' text-anchor='middle'>×2.04</text>
+<path d='M314.9 468.0 V401.5 Q314.9 397.5 318.9 397.5 H344.4 Q348.4 397.5 348.4 401.5 V468.0 Z' fill='#a3c8f2'/>
+<text x='331.7' y='391.5' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>538k</text>
+<path d='M350.4 468.0 V329.9 Q350.4 325.9 354.4 325.9 H380.0 Q384.0 325.9 384.0 329.9 V468.0 Z' fill='#257de0'/>
+<text x='367.2' y='319.9' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>1.08M</text>
+<text x='349.4' y='487' font-size='12' font-weight='600' fill='#1e293b' text-anchor='middle'>Memgraph 3.11</text>
+<text x='349.4' y='503' font-size='10.5' fill='#64748b' text-anchor='middle'>property graph</text>
+<text x='349.4' y='521' font-size='12' font-weight='700' fill='#1e293b' text-anchor='middle'>×2.01</text>
+<path d='M426.7 468.0 V399.7 Q426.7 395.7 430.7 395.7 H456.2 Q460.2 395.7 460.2 399.7 V468.0 Z' fill='#fada94'/>
+<text x='443.5' y='389.7' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>551k</text>
+<path d='M462.2 468.0 V346.6 Q462.2 342.6 466.2 342.6 H491.8 Q495.8 342.6 495.8 346.6 V468.0 Z' fill='#f2a600'/>
+<text x='479.0' y='336.6' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>956k</text>
+<text x='461.2' y='487' font-size='12' font-weight='600' fill='#1e293b' text-anchor='middle'>MongoDB 8.0</text>
+<text x='461.2' y='503' font-size='10.5' fill='#64748b' text-anchor='middle'>document</text>
+<text x='461.2' y='521' font-size='12' font-weight='700' fill='#1e293b' text-anchor='middle'>×1.74</text>
+<path d='M538.5 468.0 V430.0 Q538.5 426.0 542.5 426.0 H568.0 Q572.0 426.0 572.0 430.0 V468.0 Z' fill='#fac4a8'/>
+<text x='555.2' y='420.0' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>320k</text>
+<path d='M574.0 468.0 V425.8 Q574.0 421.8 578.0 421.8 H603.5 Q607.5 421.8 607.5 425.8 V468.0 Z' fill='#f47230'/>
+<text x='590.8' y='415.8' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>352k†</text>
+<text x='573.0' y='487' font-size='12' font-weight='600' fill='#1e293b' text-anchor='middle'>MySQL 8.0</text>
+<text x='573.0' y='503' font-size='10.5' fill='#64748b' text-anchor='middle'>relational</text>
+<text x='573.0' y='521' font-size='12' font-weight='700' fill='#64748b' text-anchor='middle'>×1.10</text>
+<path d='M650.2 468.0 V425.7 Q650.2 421.7 654.2 421.7 H679.8 Q683.8 421.7 683.8 425.7 V468.0 Z' fill='#fac4a8'/>
+<text x='667.0' y='415.7' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>353k</text>
+<path d='M685.8 468.0 V428.5 Q685.8 424.5 689.8 424.5 H715.3 Q719.3 424.5 719.3 428.5 V468.0 Z' fill='#f47230'/>
+<text x='702.5' y='418.5' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>332k</text>
+<text x='684.8' y='487' font-size='12' font-weight='600' fill='#1e293b' text-anchor='middle'>PostgreSQL 16</text>
+<text x='684.8' y='503' font-size='10.5' fill='#64748b' text-anchor='middle'>relational</text>
+<text x='684.8' y='521' font-size='12' font-weight='700' fill='#64748b' text-anchor='middle'>×0.94</text>
+<path d='M762.0 468.0 V452.5 Q762.0 448.5 766.0 448.5 H791.6 Q795.6 448.5 795.6 452.5 V468.0 Z' fill='#a3c8f2'/>
+<text x='778.8' y='442.5' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>149k</text>
+<path d='M797.6 468.0 V432.6 Q797.6 428.6 801.6 428.6 H827.1 Q831.1 428.6 831.1 432.6 V468.0 Z' fill='#257de0'/>
+<text x='814.3' y='422.6' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>300k</text>
+<text x='796.6' y='487' font-size='12' font-weight='600' fill='#1e293b' text-anchor='middle'>FalkorDB 6.0</text>
+<text x='796.6' y='503' font-size='10.5' fill='#64748b' text-anchor='middle'>property graph</text>
+<text x='796.6' y='521' font-size='12' font-weight='700' fill='#1e293b' text-anchor='middle'>×2.02</text>
+<path d='M873.8 468.0 V463.9 Q873.8 459.9 877.8 459.9 H903.3 Q907.3 459.9 907.3 463.9 V468.0 Z' fill='#99d2cd'/>
+<text x='890.6' y='453.9' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>62k†</text>
+<path d='M909.3 468.0 V459.6 Q909.3 455.6 913.3 455.6 H938.9 Q942.9 455.6 942.9 459.6 V468.0 Z' fill='#0d9488'/>
+<text x='926.1' y='449.6' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>94k†</text>
+<text x='908.3' y='487' font-size='12' font-weight='600' fill='#1e293b' text-anchor='middle'>Virtuoso 7.2</text>
+<text x='908.3' y='503' font-size='10.5' fill='#64748b' text-anchor='middle'>RDF</text>
+<text x='908.3' y='521' font-size='12' font-weight='700' fill='#1e293b' text-anchor='middle'>×1.52</text>
+<path d='M985.6 468.0 V466.5 Q985.6 462.5 989.6 462.5 H1015.1 Q1019.1 462.5 1019.1 466.5 V468.0 Z' fill='#99d2cd'/>
+<text x='1002.3' y='456.5' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>42k</text>
+<path d='M1021.1 468.0 V462.8 Q1021.1 458.8 1025.1 458.8 H1050.6 Q1054.6 458.8 1054.6 462.8 V468.0 Z' fill='#0d9488'/>
+<text x='1037.9' y='452.8' font-size='10.5' font-weight='400' fill='#1e293b' text-anchor='middle'>70k</text>
+<text x='1020.1' y='487' font-size='12' font-weight='600' fill='#1e293b' text-anchor='middle'>Oxigraph 0.5</text>
+<text x='1020.1' y='503' font-size='10.5' fill='#64748b' text-anchor='middle'>RDF</text>
+<text x='1020.1' y='521' font-size='12' font-weight='700' fill='#1e293b' text-anchor='middle'>×1.66</text>
+<text x='70' y='551' font-size='11' fill='#64748b'>† the cell missed an acceptance check: repeats spread by more than 5%, or their result counts differed (median shown).</text>
+<text x='70' y='566' font-size='11' fill='#64748b'>MongoDB runs in Docker with a container memory limit: without one, mongod 8.0 sizes its tcmalloc per-CPU caches to zero (SERVER-109273).</text>
+</svg>

@@ -51,7 +51,7 @@ bash benchmarks/bsbm/engines/virtuoso-control.sh stop
 bash benchmarks/bsbm/engines/virtuoso-control.sh start
 ```
 
-Stop checkpoints the database and stops only the PID managed by this installation. Setup refuses to overwrite an existing database.
+Stop checkpoints the database and stops only the PID managed by this installation. If the server has not exited 300 seconds after the stop signal (7.2.17 sometimes keeps writing to its transaction log after a concurrent workload), the script kills it and records that in `metadata/stop-kill.log`; the next start replays the log before it answers and waits up to 30 minutes for readiness. Setup refuses to overwrite an existing database. `load-virtuoso.sh` accepts a caller's own dataset pin through `BSBM_DATASET_SHA256` and `BSBM_DATASET_TRIPLES` (the [cross-model comparison](../cross-model/) uses this for its 1M file).
 
 ## QLever
 

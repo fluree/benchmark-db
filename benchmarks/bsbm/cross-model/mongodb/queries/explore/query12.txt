@@ -1,0 +1,6 @@
+offers
+[{"$match": {"_id": %%@OfferXYZ@%%}},
+ {"$lookup": {"from": "products", "localField": "product", "foreignField": "_id", "as": "p"}}, {"$unwind": "$p"},
+ {"$lookup": {"from": "vendors", "localField": "vendor", "foreignField": "_id", "as": "v"}}, {"$unwind": "$v"},
+ {"$project": {"_id": 1, "productURI": "$p._id", "productlabel": "$p.label", "vendorname": "$v.label", "vendorhomepage": "$v.homepage",
+   "offerURL": "$offerWebpage", "price": 1, "deliveryDays": 1, "validuntil": "$validTo"}}]

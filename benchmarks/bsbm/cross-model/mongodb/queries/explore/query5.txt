@@ -1,0 +1,12 @@
+products
+[{"$match": {"_id": %%@ProductXYZ@%%}},
+ {"$lookup": {"from": "products", "localField": "features", "foreignField": "features",
+   "let": {"id": "$_id", "n1": "$propertyNum1", "n2": "$propertyNum2"},
+   "pipeline": [{"$match": {"$expr": {"$and": [{"$ne": ["$_id", "$$id"]},
+       {"$lt": ["$propertyNum1", {"$add": ["$$n1", 120]}]}, {"$gt": ["$propertyNum1", {"$subtract": ["$$n1", 120]}]},
+       {"$lt": ["$propertyNum2", {"$add": ["$$n2", 170]}]}, {"$gt": ["$propertyNum2", {"$subtract": ["$$n2", 170]}]}]}}},
+     {"$project": {"_id": 1, "label": 1}}],
+   "as": "sim"}},
+ {"$unwind": "$sim"}, {"$replaceRoot": {"newRoot": "$sim"}},
+ {"$group": {"_id": "$_id", "productLabel": {"$first": "$label"}}},
+ {"$sort": {"productLabel": 1}}, {"$limit": 5}]

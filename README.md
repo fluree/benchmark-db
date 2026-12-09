@@ -5,16 +5,71 @@ GraphQL, and Fluree JSON-LD query.**
 This repository contains reproducible benchmarks for [Fluree](https://labs.flur.ee)
 and other engines, with datasets, hardware, versions, raw timings and setup commands.
 
-| RDF / SPARQL · [DBLP-core](benchmarks/sparqloscope/reports/dblp-core/REPORT.md) | Property graph / Cypher · [Pokec](benchmarks/benchgraph/reports/pokec/REPORT.md) |
-|---|---|
-| **17.3× faster than QLever · 25.6× faster than Virtuoso** | **4.49–7.78× faster reads · 2.00–2.71× faster durable writes** than FalkorDB, Memgraph and Neo4j |
-| Fluree **v5.0.1** · 561 M triples · **105/105 queries complete** | Fluree **v5.0.1** · 1.6 M nodes / 30.6 M edges · **35/35 queries complete** |
-| **11.7 ms** penalized geometric-mean latency (P=2) | **1.34 ms reads · 2.47 ms durable writes**, geometric means at large scale |
+| Across data models · [BSBM Explore](benchmarks/bsbm/cross-model/README.md) | RDF / SPARQL · [DBLP-core](benchmarks/sparqloscope/reports/dblp-core/REPORT.md) | Property graph / Cypher · [Pokec](benchmarks/benchgraph/reports/pokec/REPORT.md) |
+|---|---|---|
+| **1.58× Neo4j · 2.17× MongoDB · 5.89× MySQL · 6.19× PostgreSQL** peak throughput | **17.3× faster than QLever · 25.6× faster than Virtuoso** | **4.49–7.78× faster reads · 2.00–2.71× faster durable writes** than FalkorDB, Memgraph and Neo4j |
+| Fluree **v5.0.1** · **9 databases, 4 data models** · same data, queries, driver and hardware | Fluree **v5.0.1** · 561 M triples · **105/105 queries complete** | Fluree **v5.0.1** · 1.6 M nodes / 30.6 M edges · **35/35 queries complete** |
+| **2.08 M query mixes per hour** (14,424 queries/s) on 32 vCPU | **11.7 ms** penalized geometric-mean latency (P=2) | **1.34 ms reads · 2.47 ms durable writes**, geometric means at large scale |
 
 Each comparison uses its own workload and protocol; timings are comparable within a
 benchmark. **The DBLP-core and Pokec charts show latency (lower is faster); the BSBM
 charts show throughput (higher is faster).** Per-query results and
 correctness notes accompany each report.
+
+## Across data models — BSBM Explore: 9 databases, same hardware
+
+**Fluree v5.0.1 peaks at 2,077,040 query mixes per hour (14,424 queries/s) on a 32-vCPU
+server**: 1.58× Neo4j's peak, 1.92× Memgraph's, 2.17× MongoDB's, 5.89× MySQL's, 6.19×
+PostgreSQL's and 6.84× FalkorDB's. All nine databases ran the same Berlin SPARQL Benchmark
+(BSBM) Explore workload at 100M scale, with the same data, the same query instances, the same
+test driver and the same hardware, each in its own data model and query language: SPARQL,
+Cypher, SQL or MongoDB's aggregation pipeline.
+
+BSBM ships its workload both as SPARQL over RDF and as SQL over a relational schema, so
+PostgreSQL and MySQL run the benchmark's own SQL queries. We ported the workload to Cypher
+and to MongoDB's aggregation pipeline, and the ports, loaders and driver classes are
+published with the results. In a validation run, all nine engines returned identical
+per-query result counts on the eight queries whose results have the same shape in every
+data model.
+
+![BSBM 100M Explore throughput versus concurrent clients on a 32-vCPU database server for nine databases across four data models; Fluree v5.0.1 is highest at every client count; higher is faster](assets/bsbm-cross-model-clients-32v.svg)
+
+Each point is the median of three repeats of about three minutes each, measured after a
+restart and 1,000 warm-up mixes. Filled points passed every acceptance check; hollow points
+on dashed segments missed one (repeats spread more than 5% or returned different result
+counts). The database ran on an AWS `m7a.8xlarge` (32 vCPU / 128 GiB) with a separate
+`m7a.8xlarge` driver host, one engine at a time. Explore is read-only; the full report also
+covers a 16-vCPU server and lists every engine's settings. Virtuoso ran faster at high client
+counts in our earlier BSBM run (below) than in this one; the full report has the details.
+
+→ **[Full cross-model report](benchmarks/bsbm/cross-model/README.md)** ·
+[reproduce with the published scripts](benchmarks/bsbm/cross-model/REPRODUCE.md) ·
+[per-cell results](benchmarks/bsbm/cross-model/results/summary.tsv) ·
+[raw driver XML](benchmarks/bsbm/cross-model/results/)
+
+Fluree: v5.0.1, measured December 3, 2026. Other engines: November 14–20 and December 8,
+2026, on the same hosts.
+
+## Scale — Wikidata Graph Pattern Benchmark: 21.1 billion triples
+
+**Fluree v5.0.1 answers all 850 queries over the full Wikidata dump, 21.1 billion
+distinct triples, with a 13.9 ms geometric mean**, and 99.3% of queries finish in under
+one second. The workload's 17 query families of 50 queries each cover stars, paths, joins,
+triangles and squares (4-cycles), with every query a `SELECT * … LIMIT 1000`. This is a
+Fluree-only measurement.
+
+![WGPB on the full Wikidata dump: per-query median latency for all 850 queries, grouped by 17 graph-pattern families, Fluree v5.0.1; 13.9 ms geometric mean and 99.3% under one second; lower is faster](assets/wgpb-latency-by-family.svg)
+
+The run used one warmup and three measured HTTP requests per query on an AWS
+`r7a.8xlarge` (32 vCPU / 256 GiB), with no errors or timeouts. One query, `S4-02`, takes
+12.9 s; it is the only one over 2 seconds, and its single solution was checked triple by
+triple. The 21.512 billion input records reconcile to 21.127 billion distinct triples.
+
+→ **[Full WGPB report](benchmarks/wgpb/reports/wikidata-all/REPORT.md)** ·
+[raw timings and validation evidence](benchmarks/wgpb/reports/wikidata-all/evidence/README.md) ·
+[the 850 queries](benchmarks/wgpb/queries/)
+
+Fluree: v5.0.1, measured December 3, 2026, on a database imported fresh the day before.
 
 ## RDF / SPARQL — DBLP-core: 7 engines, matched hardware
 
@@ -124,20 +179,12 @@ QLever and Virtuoso: measured September 2026, not re-run.
 ## Other benchmarks
 
 These are separate measurements; each report records its own engine versions, hardware
-and configuration. WGPB and Wikidata-truthy were measured December 3, 2026, using
-Fluree v5.0.1 (the other engines in the Wikidata-truthy report were measured in June 2026).
+and configuration. Wikidata-truthy was measured December 3, 2026, using Fluree v5.0.1
+(the other engines in its report were measured in June 2026).
 
 | Benchmark | Dataset | Fluree completed | Fluree geometric mean | Comparison |
 |---|---|---:|---:|---|
 | [Wikidata-truthy / SPARQLoscope — Fluree v5.0.1](benchmarks/sparqloscope/reports/wikidata-truthy/REPORT.md) | 8.181 B distinct triples | 105/105 | 148.1 ms | QLever: 25.9× the latency |
-| [Wikidata Graph Pattern Benchmark — Fluree v5.0.1](benchmarks/wgpb/reports/wikidata-all/REPORT.md) | 21.127 B distinct triples | 850/850 | 13.935 ms | Fluree only |
-
-WGPB uses the full Wikidata all-dump: 21.512 billion input records reconcile to
-21.127 billion distinct triples. The run used one warmup and three measured HTTP
-requests per query on an AWS `r7a.8xlarge` (32 vCPU / 256 GiB); 99.3% of per-query
-medians were under one second, with no errors or timeouts.
-[Raw timings and validation evidence](benchmarks/wgpb/reports/wikidata-all/evidence/README.md)
-accompany the report.
 
 SPARQLoscope uses the penalized P=2 mean. The graph-pattern and Cypher benchmarks
 use their own query sets and protocols; values are comparable within each benchmark.
@@ -187,6 +234,7 @@ Fluree's HTTP Cypher endpoint and the other engines' native client protocols.
 - `benchmarks/sparqloscope/`: query sets, pinned datasets and multi-engine reports.
 - `benchmarks/wgpb/`: 850 Wikidata graph-pattern queries and results.
 - `benchmarks/benchgraph/`: Cypher/Pokec runner, queries and results.
-- `benchmarks/bsbm/`: BSBM throughput harness, engine setup and results.
+- `benchmarks/bsbm/`: BSBM throughput harness, engine setup and results, including the
+  [cross-model comparison](benchmarks/bsbm/cross-model/README.md).
 - `common/`: SPARQL runner, report/chart generators and engine setup.
 - `assets/`: generated SVG charts.

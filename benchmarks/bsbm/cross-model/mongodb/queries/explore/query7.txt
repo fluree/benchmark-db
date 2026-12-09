@@ -1,0 +1,15 @@
+products
+[{"$match": {"_id": %%@ProductXYZ@%%}},
+ {"$lookup": {"from": "offers", "localField": "_id", "foreignField": "product",
+   "pipeline": [{"$match": {"validTo": {"$gt": {"$date": %%@currentDate@T00:00:00Z%%}}}},
+     {"$lookup": {"from": "vendors", "localField": "vendor", "foreignField": "_id", "pipeline": [{"$match": {"country": "DE"}}], "as": "v"}},
+     {"$unwind": "$v"}],
+   "as": "offers"}},
+ {"$lookup": {"from": "reviews", "localField": "_id", "foreignField": "product",
+   "pipeline": [{"$lookup": {"from": "persons", "localField": "person", "foreignField": "_id", "as": "rv"}}, {"$unwind": "$rv"}],
+   "as": "reviews"}},
+ {"$unwind": {"path": "$offers", "preserveNullAndEmptyArrays": true}},
+ {"$unwind": {"path": "$reviews", "preserveNullAndEmptyArrays": true}},
+ {"$project": {"_id": 0, "productLabel": "$label", "offer": "$offers._id", "price": "$offers.price", "vendor": "$offers.v._id",
+   "vendorTitle": "$offers.v.label", "review": "$reviews._id", "revTitle": "$reviews.title", "reviewer": "$reviews.rv._id",
+   "revName": "$reviews.rv.name", "rating1": "$reviews.rating1", "rating2": "$reviews.rating2"}}]

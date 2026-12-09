@@ -1,0 +1,5 @@
+MATCH (p:Product {nr: $$@ProductXYZ@$$})-[:PRODUCER]->(pr:Producer), (p)-[:FEATURE]->(f:ProductFeature)
+RETURN p.label AS label, p.comment AS comment, pr.label AS producer, f.label AS productFeature,
+       p.propertyTex1 AS propertyTextual1, p.propertyTex2 AS propertyTextual2, p.propertyTex3 AS propertyTextual3,
+       p.propertyNum1 AS propertyNumeric1, p.propertyNum2 AS propertyNumeric2,
+       p.propertyTex4 AS propertyTextual4, p.propertyTex5 AS propertyTextual5, p.propertyNum4 AS propertyNumeric4

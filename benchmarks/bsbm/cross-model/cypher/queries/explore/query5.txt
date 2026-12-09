@@ -1,0 +1,7 @@
+MATCH (o:Product {nr: $$@ProductXYZ@$$})-[:FEATURE]->(:ProductFeature)<-[:FEATURE]-(p:Product)
+WHERE p <> o
+  AND p.propertyNum1 < o.propertyNum1 + 120 AND p.propertyNum1 > o.propertyNum1 - 120
+  AND p.propertyNum2 < o.propertyNum2 + 170 AND p.propertyNum2 > o.propertyNum2 - 170
+RETURN DISTINCT p.nr AS product, p.label AS productLabel
+ORDER BY productLabel
+LIMIT 5

@@ -1,0 +1,11 @@
+# MySQL settings for the BSBM cross-model run (64-GiB database host). Installed as
+# /etc/mysql/mysql.conf.d/zz-bsbm.cnf; everything else is the Ubuntu 24.04 package default.
+[mysqld]
+bind-address = 0.0.0.0
+skip-name-resolve
+disable_log_bin
+max_connections = 1000
+innodb_buffer_pool_size = 40G
+innodb_redo_log_capacity = 8G
+innodb_flush_method = O_DIRECT
+table_open_cache = 4000

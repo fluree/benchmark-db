@@ -1,0 +1,9 @@
+products
+[{"$match": {"_id": %%@ProductXYZ@%%}},
+ {"$lookup": {"from": "producers", "localField": "producer", "foreignField": "_id", "as": "pr"}}, {"$unwind": "$pr"},
+ {"$unwind": "$features"},
+ {"$lookup": {"from": "productfeatures", "localField": "features", "foreignField": "_id", "as": "f"}}, {"$unwind": "$f"},
+ {"$project": {"_id": 0, "label": 1, "comment": 1, "producer": "$pr.label", "productFeature": "$f.label",
+   "propertyTextual1": "$propertyTex1", "propertyTextual2": "$propertyTex2", "propertyTextual3": "$propertyTex3",
+   "propertyNumeric1": "$propertyNum1", "propertyNumeric2": "$propertyNum2",
+   "propertyTextual4": "$propertyTex4", "propertyTextual5": "$propertyTex5", "propertyNumeric4": "$propertyNum4"}}]

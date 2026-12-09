@@ -1,0 +1,4 @@
+reviews
+[{"$match": {"_id": %%@ReviewXYZ@%%}},
+ {"$lookup": {"from": "persons", "localField": "person", "foreignField": "_id", "as": "x"}}, {"$unwind": "$x"},
+ {"$replaceRoot": {"newRoot": "$x"}}]

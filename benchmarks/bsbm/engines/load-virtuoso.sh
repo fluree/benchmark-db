@@ -9,7 +9,14 @@ DATA="$(cd "$DATA" && pwd)"
 GRAPH="${BSBM_GRAPH:-http://bsbm.org/}"
 ENDPOINT="http://127.0.0.1:${HTTP_PORT:-8182}/sparql"
 OUT="$VIRTUOSO_HOME/metadata/load-$SCALE";mkdir -p "$OUT"
-EXPECTED=$(python3 "$SCRIPT_DIR/check-dataset.py" "$SCALE" "$DATA/dataset.nt" --output "$OUT/dataset.json")
+if [[ -n ${BSBM_DATASET_SHA256:-} ]]; then  # a caller's own pin (the cross-model comparison's 1M file differs)
+  got=$(sha256sum "$DATA/dataset.nt" | cut -d' ' -f1)
+  [[ $got == "$BSBM_DATASET_SHA256" ]] || { echo "Dataset hash mismatch: $DATA/dataset.nt: $got" >&2;exit 1; }
+  EXPECTED=${BSBM_DATASET_TRIPLES:?BSBM_DATASET_TRIPLES is required with BSBM_DATASET_SHA256}
+  printf '{"scale": "%s", "filename": "%s", "sha256": "%s", "expected_triples": %s}\n' "$SCALE" "$DATA/dataset.nt" "$got" "$EXPECTED" > "$OUT/dataset.json"
+else
+  EXPECTED=$(python3 "$SCRIPT_DIR/check-dataset.py" "$SCALE" "$DATA/dataset.nt" --output "$OUT/dataset.json")
+fi
 [[ -z ${2:-} || $2 == "$EXPECTED" ]] || { echo 'Expected count conflicts with dataset pin' >&2;exit 1; }
 python3 "$SCRIPT_DIR/check-count.py" "$ENDPOINT" 0 --graph "$GRAPH" --output "$OUT/count-before.xml"
 isql() { "$VIRTUOSO_HOME/bin/isql" "${SQL_PORT:-1111}" dba dba VERBOSE=OFF; }

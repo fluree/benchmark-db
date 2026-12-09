@@ -14,7 +14,7 @@ start)
  nohup "$VIRTUOSO_HOME/bin/virtuoso-t" +foreground +configfile virtuoso.ini > "$VIRTUOSO_HOME/metadata/server-$stamp.log" 2>&1 < /dev/null &
  pid=$!;echo "$pid" > "$VIRTUOSO_HOME/server.pid"
  ready=false
- for _ in $(seq 1 180);do
+ for _ in $(seq 1 1800);do  # a roll-forward after an unclean stop can take minutes
   alive "$pid" || { tail -30 "$VIRTUOSO_HOME/metadata/server-$stamp.log";exit 1; }
   printf 'SELECT 1;\n' | isql > "$VIRTUOSO_HOME/metadata/ready.txt" 2>&1 || true
   if grep -Eq '^1[[:space:]]*$' "$VIRTUOSO_HOME/metadata/ready.txt";then ready=true;break;fi
@@ -33,7 +33,11 @@ stop)
   printf 'checkpoint;\n' | isql > "$VIRTUOSO_HOME/metadata/stop-checkpoint.txt" 2>&1
   if grep -q '\*\*\* Error' "$VIRTUOSO_HOME/metadata/stop-checkpoint.txt";then cat "$VIRTUOSO_HOME/metadata/stop-checkpoint.txt";exit 1;fi
   kill "$pid"
-  for _ in $(seq 1 120);do alive "$pid" || break;sleep 1;done
+  for _ in $(seq 1 300);do alive "$pid" || break;sleep 1;done
+  # 7.2.17 can spin in its shutdown after a concurrent workload, writing to the transaction log after the checkpoint
+  # above. Kill it; the next start replays that log before it answers (see the readiness wait), and the callers
+  # check the data before measuring.
+  if alive "$pid";then echo "$(date -u +%FT%TZ) SIGKILL after a 300-s stop timeout" >> "$VIRTUOSO_HOME/metadata/stop-kill.log";kill -9 "$pid";sleep 2;fi
   if alive "$pid";then echo 'Server did not stop' >&2;exit 1;fi
  fi
  rm -f "$VIRTUOSO_HOME/server.pid"

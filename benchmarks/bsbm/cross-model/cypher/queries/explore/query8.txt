@@ -1,0 +1,6 @@
+MATCH (r:Review)-[:REVIEW_FOR]->(:Product {nr: $$@ProductXYZ@$$}), (r)-[:REVIEWER]->(rv:Person)
+WHERE r.language = 'en'
+RETURN r.title AS title, r.text AS text, r.reviewDate AS reviewDate, rv.nr AS reviewer, rv.name AS reviewerName,
+       r.rating1 AS rating1, r.rating2 AS rating2, r.rating3 AS rating3, r.rating4 AS rating4
+ORDER BY reviewDate DESC
+LIMIT 20
